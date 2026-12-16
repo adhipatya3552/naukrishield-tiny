@@ -4,7 +4,7 @@ base_model: Qwen/Qwen3.5-4B
 library_name: peft
 language: [en, hi, bn, ta, te, mr]
 tags: [scam-detection, job-scams, india, multilingual, lora, adaption, autoscientist]
-datasets: [adhipatya3552/naukrishield-job-offers]
+datasets: [adhipatya03/naukrishield-job-offers]
 pipeline_tag: text-generation
 ---
 
@@ -74,9 +74,9 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
 base = "Qwen/Qwen3.5-4B"
-tok = AutoTokenizer.from_pretrained("adhipatya3552/naukrishield-tiny")
+tok = AutoTokenizer.from_pretrained("adhipatya03/naukrishield-tiny")
 model = AutoModelForCausalLM.from_pretrained(base, torch_dtype="auto", device_map="auto")
-model = PeftModel.from_pretrained(model, "adhipatya3552/naukrishield-tiny")
+model = PeftModel.from_pretrained(model, "adhipatya03/naukrishield-tiny")
 
 from naukrishield.schema import build_prompt   # from the GitHub repo: same prompt as training
 offer = "Congratulations! Selected for data entry, Rs 45,000/month. Pay Rs 2,500 registration on UPI to confirm."

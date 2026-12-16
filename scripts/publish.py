@@ -85,6 +85,8 @@ def push_hf(hf_user: str, go: bool) -> None:
 
 
 def main() -> None:
+    from dotenv import load_dotenv
+    load_dotenv(ROOT / ".env")
     ap = argparse.ArgumentParser()
     ap.add_argument("--hf-user", required=True)
     ap.add_argument("--kaggle-user", required=True)
