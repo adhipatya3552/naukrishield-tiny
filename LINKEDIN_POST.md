@@ -7,10 +7,8 @@ For the Adaptive Intelligence Challenge by Adaption and HackCulture, I'm buildin
 
 The first Adaptive Data expansion of my 60 hand-labelled offers came back with 2,500 scam rows and 96 genuine ones. A model trained on that would call every offer a scam, so I ran a second pass on genuine offers before training Qwen3.5-4B with AutoScientist.
 
-On my 80-offer test set in 7 languages, a 397B model gets 92.5% right. I want to see how close a model 100× smaller gets on your own phone.
+On my 80-offer test set in 7 languages, the tuned 4B model gets 93.8% of verdicts right, up from 82.5% before tuning and just ahead of a 397B model (92.5%). It didn't flag a single genuine offer as a scam.
 
-[RESULT: __% vs __% for the base model]
-
-Open weights on Hugging Face and Kaggle this week. Had one of these messages? Send me what it said.
+The open weights are on Hugging Face and Kaggle. Had one of these messages? Send me what it said.
 
 #AdaptiveIntelligenceChallenge #Adaption #HackCulture #JobScams

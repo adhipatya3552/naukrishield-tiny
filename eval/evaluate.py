@@ -256,7 +256,7 @@ def main() -> None:
     ap.add_argument("--adapter")
     ap.add_argument("--base-url", default="http://localhost:11434/v1")
     ap.add_argument("--api-key", default="ollama")
-    ap.add_argument("--max-new-tokens", type=int, default=400)
+    ap.add_argument("--max-new-tokens", type=int, default=700)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args()

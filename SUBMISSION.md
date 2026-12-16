@@ -27,12 +27,13 @@ At 4B parameters it can run on a laptop or phone-class device, so the message ne
 5. **Evaluation.** I wrote a separate held-out set of 80 offers in 7 languages, with near-duplicates filtered out of training. It measures verdict accuracy, macro-F1, false-alarm rate on genuine offers, red-flag F1, valid-JSON rate, same-language rate and unsafe advice.
    - The original NaukriShield rules: 80% accuracy, 10.5% false alarms.
    - A 397B model as a reference ceiling: 92.5%.
-   - Base vs tuned Qwen3.5-4B: [FILL FROM KAGGLE NOTEBOOK: base __% → tuned __%].
+   - **Base Qwen3.5-4B → NaukriShield-Tiny: verdict accuracy 82.5% → 93.8%**, macro-F1 0.796 → 0.978, red-flag F1 0.751 → 0.807, answers in the user's own language 96.2% → 100%. That beats the 397B reference on accuracy, with a model about 100x smaller.
+   - Zero false alarms on genuine offers and zero unsafe "pay" advice. All 75 complete answers were correct. The 5 misses were Tamil, Telugu and Bengali answers cut off at the 400-token output limit; each had already written the correct SCAM verdict.
 6. **Release.** Open weights on Hugging Face and Kaggle, with a model card, a dataset card, a reproducible pipeline script, the evaluation notebook and a Streamlit demo.
 
 **Impact.** It's a private first-line warning in the user's own language, at the moment someone is about to pay a "registration fee". It can be embedded in a WhatsApp bot, a job portal or a phone app without sending the message to any server.
 
-**Honest limits.** The data is mostly synthetic from one author's seeds. The 80-offer test set is small, and the regional-language results rest on 4 offers per language. The model is a warning, not proof that an offer is real.
+**Honest limits.** Regional-language answers need a larger output budget (the 5 truncations above). The data is mostly synthetic from one author's seeds. The 80-offer test set is small, and the regional-language results rest on 4 offers per language. The model is a warning, not proof that an offer is real.
 
 ## Links
 - Hugging Face model: https://huggingface.co/adhipatya03/naukrishield-tiny

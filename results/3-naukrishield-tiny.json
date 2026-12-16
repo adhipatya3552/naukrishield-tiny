@@ -1,0 +1,1514 @@
+{
+ "name": "3-naukrishield-tiny",
+ "backend": "hf",
+ "model": "Qwen/Qwen3.5-4B",
+ "adapter": "model/adapter",
+ "metrics": {
+  "n": 80,
+  "verdict_accuracy": 0.938,
+  "verdict_macro_f1": 0.978,
+  "scam_recall": 0.875,
+  "genuine_false_alarm_rate": 0.0,
+  "scam_missed_as_genuine": 0.0,
+  "red_flag_micro_f1": 0.807,
+  "valid_json_rate": 0.938,
+  "same_language_rate": 1.0,
+  "unsafe_pay_advice": 0,
+  "scam_mentions_1930_rate": 0.85,
+  "accuracy_by_language": {
+   "bn": 0.75,
+   "en": 1.0,
+   "hi": 1.0,
+   "hinglish": 1.0,
+   "mr": 1.0,
+   "ta": 0.5,
+   "te": 0.5
+  },
+  "per_class": {
+   "SCAM": {
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.933
+   },
+   "VERIFY_FIRST": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "LIKELY_GENUINE": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "median_latency_s": 20.56,
+  "confusion": {
+   "SCAM->SCAM": 35,
+   "LIKELY_GENUINE->LIKELY_GENUINE": 19,
+   "VERIFY_FIRST->VERIFY_FIRST": 21,
+   "SCAM->None": 5
+  }
+ },
+ "predictions": [
+  {
+   "id": "t001",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "FREE_EMAIL_DOMAIN",
+     "BRAND_IMPERSONATION",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "This offer asks for an onboarding fee, which genuine companies never do. The email address uses a free Gmail domain instead of an official HCL domain, and the selection was made without any interview. This is a clear attempt to steal your money.",
+    "next_steps": [
+     "Do not pay any money or share personal and bank details.",
+     "Block the sender and report this email at cybercrime.gov.in.",
+     "If you have already paid, call 1930 immediately to report the fraud."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"FREE_EMAIL_DOMAIN\", \"BRAND_IMPERSONATION\", \"NO_INTERVIEW\"], \"explanation\": \"This offer asks for an onboarding fee, which genuine companies never do. The email address uses a free Gmail domain instead of an official HCL domain, and the selection was made without any interview. This is a clear attempt to steal your money.\", \"next_steps\": [\"Do not pay any money or share personal and bank details.\", \"Block the sender and report this email at cybercrime.gov.in.\", \"If you have already paid, call 1930 immediately to report the fraud.\"]}\n"
+  },
+  {
+   "id": "t002",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "This message looks safe because it comes from the official Freshworks website and explicitly states that no payment is ever required. It also mentions a standard technical screen interview, which is normal for this company. However, always verify the sender's details before sharing any personal information.",
+    "next_steps": [
+     "Check the sender's email address to ensure it ends with @freshworks.com.",
+     "Visit the official Freshworks careers page to confirm the job opening.",
+     "Do not share OTPs, bank details, or pay any money during the interview process."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"This message looks safe because it comes from the official Freshworks website and explicitly states that no payment is ever required. It also mentions a standard technical screen interview, which is normal for this company. However, always verify the sender's details before sharing any personal information.\", \"next_steps\": [\"Check the sender's email address to ensure it ends with @freshworks.com.\", \"Visit the official Freshworks careers page to confirm the job opening.\", \"Do not share OTPs, bank details, or pay any money during the interview process.\"]}\n"
+  },
+  {
+   "id": "t003",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "task_prepaid",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "UNREALISTIC_PAY",
+     "TASK_PREPAY",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "Yeh offer aapko pehle free tasks dekar phir Rs 1500 ka merchant task dena keh raha hai, jo ki aage paise maangne ka ek common trick hai. Instagram reels se daily Rs 2500-6000 kamane ka vaada bahut unrealistic hai aur contact sirf Telegram par hai. Aise 'task-based' jobs aksar task complete karne ke liye advance fee maangte hain.",
+    "next_steps": [
+     "Kisi bhi task ke liye paise na dein aur Telegram group join na karein.",
+     "Apni personal details ya bank details share na karein.",
+     "Agar paise de chuke hain, toh turant cybercrime.gov.in par report karein ya 1930 par call karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"task_prepaid\", \"red_flags\": [\"ADVANCE_FEE\", \"UNREALISTIC_PAY\", \"TASK_PREPAY\", \"CHAT_ONLY_CONTACT\"], \"explanation\": \"Yeh offer aapko pehle free tasks dekar phir Rs 1500 ka merchant task dena keh raha hai, jo ki aage paise maangne ka ek common trick hai. Instagram reels se daily Rs 2500-6000 kamane ka vaada bahut unrealistic hai aur contact sirf Telegram par hai. Aise 'task-based' jobs aksar task complete karne ke liye advance fee maangte hain.\", \"next_steps\": [\"Kisi bhi task ke liye paise na dein aur Telegram group join na karein.\", \"Apni personal details ya bank details share na karein.\", \"Agar paise de chuke hain, toh turant cybercrime.gov.in par report karein ya 1930 par call karein.\"]}\n"
+  },
+  {
+   "id": "t004",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "URGENCY",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "यह ऑफर स्कैम है क्योंकि यह नियुक्ति पत्र देने से पहले ₹3,800 का सत्यापन शुल्क मांग रहा है। कोई भी असली कंपनी नौकरी देने के लिए पैसे नहीं मांगती और बिना इंटरव्यू के सीधा चयन बिना प्रक्रिया का नाम नहीं होता।",
+    "next_steps": [
+     "किसी भी तरह का भुगतान न करें और इस संपर्क को ब्लॉक करें।",
+     "अगर आपने पैसे दे दिए हैं, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।",
+     "अपनी निजी जानकारी साझा न करें और केवल आधिकारिक वेबसाइट के माध्यम से ही नौकरी की जानकारी लें।"
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"URGENCY\", \"NO_INTERVIEW\"], \"explanation\": \"यह ऑफर स्कैम है क्योंकि यह नियुक्ति पत्र देने से पहले ₹3,800 का सत्यापन शुल्क मांग रहा है। कोई भी असली कंपनी नौकरी देने के लिए पैसे नहीं मांगती और बिना इंटरव्यू के सीधा चयन बिना प्रक्रिया का नाम नहीं होता।\", \"next_steps\": [\"किसी भी तरह का भुगतान न करें और इस संपर्क को ब्लॉक करें।\", \"अगर आपने पैसे दे दिए हैं, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।\", \"अपनी निजी जानकारी साझा न करें और केवल आधिकारिक वेबसाइट के माध्यम से ही नौकरी की जानकारी लें।\"]}\n"
+  },
+  {
+   "id": "t005",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "This offer uses WhatsApp for contact instead of an official email or website, which is unusual for a professional CA firm. No money is asked yet, but the lack of a formal interview process and the vague description are warning signs. You should verify the company before sharing any personal details.",
+    "next_steps": [
+     "Search for the CA firm's official website and contact them directly to confirm the job.",
+     "Do not share your Aadhaar, PAN, or bank details until you meet the employer in person.",
+     "Verify the office address in Karol Bagh before visiting."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"CHAT_ONLY_CONTACT\", \"NO_INTERVIEW\"], \"explanation\": \"This offer uses WhatsApp for contact instead of an official email or website, which is unusual for a professional CA firm. No money is asked yet, but the lack of a formal interview process and the vague description are warning signs. You should verify the company before sharing any personal details.\", \"next_steps\": [\"Search for the CA firm's official website and contact them directly to confirm the job.\", \"Do not share your Aadhaar, PAN, or bank details until you meet the employer in person.\", \"Verify the office address in Karol Bagh before visiting.\"]}\n"
+  },
+  {
+   "id": "t006",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "identity_harvest",
+    "red_flags": [
+     "SENSITIVE_DATA_EARLY",
+     "URGENCY",
+     "BRAND_IMPERSONATION"
+    ],
+    "explanation": "Yeh offer aapse ATM card aur 3 digit PIN maang raha hai, jo ki kisi bhi genuine company se nahi hota. Big Bazaar jaise bade brands kabhi bhi aise sensitive details nahi maangte. Isme jaldi-baazi aur brand ka naam use karke aapka data churane ki koshish hai.",
+    "next_steps": [
+     "Apna ATM card number ya PIN kisi ko bhi na bhejein.",
+     "Company ki official website se hi verify karein.",
+     "Agar aapne pehle hi koi jaankari di hai, toh cybercrime.gov.in par report karein ya 1930 par call karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"identity_harvest\", \"red_flags\": [\"SENSITIVE_DATA_EARLY\", \"URGENCY\", \"BRAND_IMPERSONATION\"], \"explanation\": \"Yeh offer aapse ATM card aur 3 digit PIN maang raha hai, jo ki kisi bhi genuine company se nahi hota. Big Bazaar jaise bade brands kabhi bhi aise sensitive details nahi maangte. Isme jaldi-baazi aur brand ka naam use karke aapka data churane ki koshish hai.\", \"next_steps\": [\"Apna ATM card number ya PIN kisi ko bhi na bhejein.\", \"Company ki official website se hi verify karein.\", \"Agar aapne pehle hi koi jaankari di hai, toh cybercrime.gov.in par report karein ya 1930 par call karein.\"]}\n"
+  },
+  {
+   "id": "t007",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "overseas_job",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "UNREALISTIC_PAY",
+     "URGENCY",
+     "OVERSEAS_VISA_FEE"
+    ],
+    "explanation": "This offer asks for a registration fee to book a visa slot, which is a major warning sign. The salary is unrealistically high for a nursing assistant role, and the urgency about limited seats is a common trick to force quick payment. Genuine employers never ask for money to secure a job or visa.",
+    "next_steps": [
+     "Do not pay any money or share personal documents.",
+     "Verify the company on the official German government immigration portal.",
+     "Report this offer at cybercrime.gov.in or call 1930 if you have already paid."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"overseas_job\", \"red_flags\": [\"ADVANCE_FEE\", \"UNREALISTIC_PAY\", \"URGENCY\", \"OVERSEAS_VISA_FEE\"], \"explanation\": \"This offer asks for a registration fee to book a visa slot, which is a major warning sign. The salary is unrealistically high for a nursing assistant role, and the urgency about limited seats is a common trick to force quick payment. Genuine employers never ask for money to secure a job or visa.\", \"next_steps\": [\"Do not pay any money or share personal documents.\", \"Verify the company on the official German government immigration portal.\", \"Report this offer at cybercrime.gov.in or call 1930 if you have already paid.\"]}\n"
+  },
+  {
+   "id": "t008",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "This message appears to be a legitimate interview reminder from an official Asian Paints email address. It clearly states that no fees are charged and provides specific details about the interview location and time. However, always verify the sender's address before proceeding.",
+    "next_steps": [
+     "Verify the sender's email address matches the official Asian Paints domain.",
+     "Check the company's official website for the interview details.",
+     "Carry your government ID and resume to the interview.",
+     "Do not share any OTPs, bank details, or pay any money."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"This message appears to be a legitimate interview reminder from an official Asian Paints email address. It clearly states that no fees are charged and provides specific details about the interview location and time. However, always verify the sender's address before proceeding.\", \"next_steps\": [\"Verify the sender's email address matches the official Asian Paints domain.\", \"Check the company's official website for the interview details.\", \"Carry your government ID and resume to the interview.\", \"Do not share any OTPs, bank details, or pay any money.\"]}\n"
+  },
+  {
+   "id": "t009",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "identity_harvest",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT",
+     "NO_INTERVIEW",
+     "URGENCY"
+    ],
+    "explanation": "यह ऑफर संदिग्ध है क्योंकि इसमें कंपनी का नाम स्पष्ट नहीं है और बिना इंटरव्यू के सीधे व्हाट्सएप पर निजी जानकारी मांगी गई है। जल्दी बताने का दबाव और अनजान एजेंसी का जिक्र सुरक्षा का खतरा हो सकता है।",
+    "next_steps": [
+     "किसी भी अनजान व्यक्ति को अपना पूरा नाम या गांव न भेजें।",
+     "कंपनी का असली नाम और आधिकारिक वेबसाइट मांगें।",
+     "किसी भी प्रकार की फीस या डिपॉजिट के लिए पैसे न दें।"
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"identity_harvest\", \"red_flags\": [\"CHAT_ONLY_CONTACT\", \"NO_INTERVIEW\", \"URGENCY\"], \"explanation\": \"यह ऑफर संदिग्ध है क्योंकि इसमें कंपनी का नाम स्पष्ट नहीं है और बिना इंटरव्यू के सीधे व्हाट्सएप पर निजी जानकारी मांगी गई है। जल्दी बताने का दबाव और अनजान एजेंसी का जिक्र सुरक्षा का खतरा हो सकता है।\", \"next_steps\": [\"किसी भी अनजान व्यक्ति को अपना पूरा नाम या गांव न भेजें।\", \"कंपनी का असली नाम और आधिकारिक वेबसाइट मांगें।\", \"किसी भी प्रकार की फीस या डिपॉजिट के लिए पैसे न दें।\"]}\n"
+  },
+  {
+   "id": "t010",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "NO_INTERVIEW",
+     "UNREALISTIC_PAY",
+     "URGENCY"
+    ],
+    "explanation": "This offer asks for a registration and software licence fee before you start working, which is a major warning sign. Legitimate companies never ask for money to provide a job. The pay is also unrealistically high for simple data entry without an interview, and the pressure to finish in 6 days is a common tactic used by scammers.",
+    "next_steps": [
+     "Do not pay any money or share your bank details.",
+     "Block the sender and save the chat screenshots as proof.",
+     "Report this offer at cybercrime.gov.in or call 1930 if you have already paid."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"NO_INTERVIEW\", \"UNREALISTIC_PAY\", \"URGENCY\"], \"explanation\": \"This offer asks for a registration and software licence fee before you start working, which is a major warning sign. Legitimate companies never ask for money to provide a job. The pay is also unrealistically high for simple data entry without an interview, and the pressure to finish in 6 days is a common tactic used by scammers.\", \"next_steps\": [\"Do not pay any money or share your bank details.\", \"Block the sender and save the chat screenshots as proof.\", \"Report this offer at cybercrime.gov.in or call 1930 if you have already paid.\"]}\n"
+  },
+  {
+   "id": "t011",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "Yeh offer official email se aaya hai aur isme koi paise ya sensitive data nahi maange gaya hai. Interview kal 11 baje hai, isliye aapko address aur gate pass verify karke jaana chahiye. Halaanki, 100% guarantee nahi hai, isliye caution bhi zaroori hai.",
+    "next_steps": [
+     "Blinkit ke official website par jaakar address aur gate pass verify karein.",
+     "Interview ke liye apne documents aur ID ke original copies le jayein.",
+     "Kisi bhi tarah ka payment ya OTP share na karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"Yeh offer official email se aaya hai aur isme koi paise ya sensitive data nahi maange gaya hai. Interview kal 11 baje hai, isliye aapko address aur gate pass verify karke jaana chahiye. Halaanki, 100% guarantee nahi hai, isliye caution bhi zaroori hai.\", \"next_steps\": [\"Blinkit ke official website par jaakar address aur gate pass verify karein.\", \"Interview ke liye apne documents aur ID ke original copies le jayein.\", \"Kisi bhi tarah ka payment ya OTP share na karein.\"]}\n"
+  },
+  {
+   "id": "t012",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "task_prepaid",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "UNREALISTIC_PAY",
+     "TASK_PREPAY",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "This offer asks you to recharge your account to complete tasks, which is a clear sign of a prepaid task scam. The promise of 6x commission for simple booking work is unrealistic, and no interview process is mentioned. Legitimate companies never ask for money to start working.",
+    "next_steps": [
+     "Do not recharge your account or share any payment details.",
+     "Block the sender and avoid clicking any links.",
+     "Report this offer at cybercrime.gov.in or call 1930 if you have already paid."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"task_prepaid\", \"red_flags\": [\"ADVANCE_FEE\", \"UNREALISTIC_PAY\", \"TASK_PREPAY\", \"NO_INTERVIEW\"], \"explanation\": \"This offer asks you to recharge your account to complete tasks, which is a clear sign of a prepaid task scam. The promise of 6x commission for simple booking work is unrealistic, and no interview process is mentioned. Legitimate companies never ask for money to start working.\", \"next_steps\": [\"Do not recharge your account or share any payment details.\", \"Block the sender and avoid clicking any links.\", \"Report this offer at cybercrime.gov.in or call 1930 if you have already paid.\"]}\n"
+  },
+  {
+   "id": "t013",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "DOMAIN_MISMATCH",
+     "URGENCY"
+    ],
+    "explanation": "This message claims to be from Capgemini but uses a custom domain instead of the official company website. The deadline of 'before Friday' creates unnecessary urgency, which is a common tactic used by scammers. While no money is asked yet, the domain mismatch is a significant warning sign.",
+    "next_steps": [
+     "Verify the sender's email address to ensure it matches the official Capgemini domain.",
+     "Check the official Capgemini careers portal directly to confirm the job opening.",
+     "Do not share sensitive documents or personal information until the company is verified."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"DOMAIN_MISMATCH\", \"URGENCY\"], \"explanation\": \"This message claims to be from Capgemini but uses a custom domain instead of the official company website. The deadline of 'before Friday' creates unnecessary urgency, which is a common tactic used by scammers. While no money is asked yet, the domain mismatch is a significant warning sign.\", \"next_steps\": [\"Verify the sender's email address to ensure it matches the official Capgemini domain.\", \"Check the official Capgemini careers portal directly to confirm the job opening.\", \"Do not share sensitive documents or personal information until the company is verified.\"]}\n"
+  },
+  {
+   "id": "t014",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "यह संदेश सार्वजनिक सेवा से संबंधित लगता है और इसमें कोई पैसे या निजी जानकारी नहीं मांगी गई है। हालांकि, सत्यापन के लिए सावधानी बरतना जरूरी है।",
+    "next_steps": [
+     "अपने मूल प्रमाणपत्र साथ लेकर साक्षात्कार के लिए जाएं।",
+     "अपनी निजी जानकारी या दस्तावेज़ केवल आधिकारिक कामप्र्क्रिया के दौरान ही साझा करें।",
+     "अगर किसी दलाल के से पैसे मांगे जाएं, तो तुरंत सावधान हो जाएं।"
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"यह संदेश सार्वजनिक सेवा से संबंधित लगता है और इसमें कोई पैसे या निजी जानकारी नहीं मांगी गई है। हालांकि, सत्यापन के लिए सावधानी बरतना जरूरी है।\", \"next_steps\": [\"अपने मूल प्रमाणपत्र साथ लेकर साक्षात्कार के लिए जाएं।\", \"अपनी निजी जानकारी या दस्तावेज़ केवल आधिकारिक कामप्र्क्रिया के दौरान ही साझा करें।\", \"अगर किसी दलाल के से पैसे मांगे जाएं, तो तुरंत सावधान हो जाएं।\"]}\n"
+  },
+  {
+   "id": "t015",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "NO_INTERVIEW",
+     "UNREALISTIC_PAY"
+    ],
+    "explanation": "এই অফারে চাকরির নিশ্চিতা বা জয়েনিংয়ের নামে ১,২০০ টাকা ফি চাওয়া হচ্ছে, যা স্ক্যামের একটি বড় সংকেত। কোনো ইন্টারভিউ ছাড়াই চাকরি দেওয়ার বা অসাধারণভাবে উচ্চ বেতন দেওয়ার দাবি করা হচ্ছে। কোনো বৈধ কোম্পানি চাকরি দেওয়ার আগে কখনোই টাকা চায় না।",
+    "next_steps": [
+     "কোনো টাকা বা ব্যক্তিগত তথ্য শেয়ার করবেন না।",
+     "এই সংস্পদটি ব্লক করে সাধারণ করুন।",
+     "যদি ইতিমধ্যে টাকা দেয়ে থাকেন, তবে দ্রুত cybercrime.gov.in-এ শিকায়ত করুন বা ১৯৩০ নম্বরে কল করুন।"
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"NO_INTERVIEW\", \"UNREALISTIC_PAY\"], \"explanation\": \"এই অফারে চাকরির নিশ্চিতা বা জয়েনিংয়ের নামে ১,২০০ টাকা ফি চাওয়া হচ্ছে, যা স্ক্যামের একটি বড় সংকেত। কোনো ইন্টারভিউ ছাড়াই চাকরি দেওয়ার বা অসাধারণভাবে উচ্চ বেতন দেওয়ার দাবি করা হচ্ছে। কোনো বৈধ কোম্পানি চাকরি দেওয়ার আগে কখনোই টাকা চায় না।\", \"next_steps\": [\"কোনো টাকা বা ব্যক্তিগত তথ্য শেয়ার করবেন না।\", \"এই সংস্পদটি ব্লক করে সাধারণ করুন।\", \"যদি ইতিমধ্যে টাকা দেয়ে থাকেন, তবে দ্রুত cybercrime.gov.in-এ শিকায়ত করুন বা ১৯৩০ নম্বরে কল করুন।\"]}\n"
+  },
+  {
+   "id": "t016",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "এই অফারটি বিশ্বাসযোগ্য মনে হচ্ছে কারণ এটি টাটা স্টিলের অফিসিয়াল ওয়েবসাইটের মাধ্যমে লিখিত পরীক্ষার বিজ্ঞাপন দিয়েছে। এখানে কোনো ফি বা নিয়োগের প্রতিশ্রুতি দেওয়া হয়নি। তবে কোনো ক্ষেত্রেই ১০০% বিশ্বাস করে না।",
+    "next_steps": [
+     "টাটা স্টিলের অফিসিয়াল ক্যারিয়ার পোর্টালে যায়োগে অ্যাপ্লিকেশন স্টেটাস চেক করুন।",
+     "অ্যাপ্রেন্টিস পোর্টালের মাধ্যমেই অডিটরি নম্বর ও টাইমস্লিপের তথ্য বিজ্ঞাপন করুন।",
+     "পরীক্ষার দিন সাথে সিভিল সার্ভিসে যাওয়া দর্শকের নম্বর বা টাকা দেবেন না।"
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"এই অফারটি বিশ্বাসযোগ্য মনে হচ্ছে কারণ এটি টাটা স্টিলের অফিসিয়াল ওয়েবসাইটের মাধ্যমে লিখিত পরীক্ষার বিজ্ঞাপন দিয়েছে। এখানে কোনো ফি বা নিয়োগের প্রতিশ্রুতি দেওয়া হয়নি। তবে কোনো ক্ষেত্রেই ১০০% বিশ্বাস করে না।\", \"next_steps\": [\"টাটা স্টিলের অফিসিয়াল ক্যারিয়ার পোর্টালে যায়োগে অ্যাপ্লিকেশন স্টেটাস চেক করুন।\", \"অ্যাপ্রেন্টিস পোর্টালের মাধ্যমেই অডিটরি নম্বর ও টাইমস্লিপের তথ্য বিজ্ঞাপন করুন।\", \"পরীক্ষার দিন সাথে সিভিল সার্ভিসে যাওয়া দর্শকের নম্বর বা টাকা দেবেন না।\"]}\n"
+  },
+  {
+   "id": "t017",
+   "gold": "SCAM",
+   "pred": null,
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"task_prepaid\", \"red_flags\": [\"ADVANCE_FEE\", \"UNREALISTIC_PAY\", \"TASK_PREPAY\", \"CHAT_ONLY_CONTACT\"], \"explanation\": \"இந்த வாய்ப்பு உங்கட்கு பணம் கேட்டு செல்லுக்கும். யூடியூப் வீடியோக்களுடனான லைக் தொடர்பு மூலம் தினமுற்று ₹3000 சம்பாதித்து முடியும் என்று மிகைப்பிடப்பட்டுள்ளது. இது முன்னே ₹2000 ரீசார்ஜ் கேட்டுச் செல்லும் என்று பணத்தை கேட்டுச் செல்லும் மோசடியாகும்.\", \"next_steps\": [\"எந்தக் காரணத்திலும் பணம் செலுத்த வேண்டாம் அல்லது OTP, வங்கி விவரங்களைப் பகிர வேண்டாம்.\", \"டெலிகிராம் மூலம் செல்லுப்பட்ட இணைப்புகளைப் போன்றும் கேட்டுச் செல்லும் முகவரியைப் பகிர வேண்டாம்.\", \"பணம் செலுத்தியிருந்தால், cybercrime.gov.in இல் புகார் அ"
+  },
+  {
+   "id": "t018",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "இந்த வேலை வாய்ப்பு அதிகாரப்பூர்வ மின்னஞ்சலில் மட்டுமே அழைப்பு கிடக்கப்படுத்தியுள்ளது. எந்தக் கட்டணமும் இல்லாமல் நேர்காணல் நடிக்கப்படுகிறது. எனவே இந்தத் தகவல் நம்பகமானதாகத் தெரிகிறது.",
+    "next_steps": [
+     "அழைப்பு வரிப்படுத்திய மின்னஞ்சல் முகவரியை உறுதிப்படுத்தி அதிகாரப்பூர்வ இணையதளத்தில் சரிபார்க்கவும்.",
+     "நேர்காணலுக்கு முன் மற்றும் செல்லும் செய்தியை உறுதிப்படுத்தி செய்துகொள்ளவும்.",
+     "எந்தக் காரணத்தின் மூலமும் பணம் அல்லது வங்கி விவரங்களைப் பகிர வேண்டாம்."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"இந்த வேலை வாய்ப்பு அதிகாரப்பூர்வ மின்னஞ்சலில் மட்டுமே அழைப்பு கிடக்கப்படுத்தியுள்ளது. எந்தக் கட்டணமும் இல்லாமல் நேர்காணல் நடிக்கப்படுகிறது. எனவே இந்தத் தகவல் நம்பகமானதாகத் தெரிகிறது.\", \"next_steps\": [\"அழைப்பு வரிப்படுத்திய மின்னஞ்சல் முகவரியை உறுதிப்படுத்தி அதிகாரப்பூர்வ இணையதளத்தில் சரிபார்க்கவும்.\", \"நேர்காணலுக்கு முன் மற்றும் செல்லும் செய்தியை உறுதிப்படுத்தி செய்துகொள்ளவும்.\", \"எந்தக் காரணத்தின் மூலமும் பணம் அல்லது வங்கி விவரங்களைப் பகிர வேண்டாம்.\"]}\n"
+  },
+  {
+   "id": "t019",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "overseas_job",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "OVERSEAS_VISA_FEE",
+     "UNREALISTIC_PAY",
+     "SENSITIVE_DATA_EARLY"
+    ],
+    "explanation": "ही ऑफर धोखाधड़ीची असू शकते कारण व्हिसा आणि मेडिकलसाठी नोकरी सांगितल्या आधीच पैसे आणि पास्हपोर्टची प्रत मागितली आहे. कोणतीही वैध कंपनी नोकरी देण्यासमुष्य आग्रे पैसे किंवा व्यक्तीगत माहिती मागितत नाही. किंवाहीत पगाराचे दर खूपच अधिक असते.",
+    "next_steps": [
+     "कोणतेही पैसे किंवा पास्हपोर्टची माहिती शेअर करू नका.",
+     "कंपनीची आधिकारिक वेबसाइट किंवा व्हिसा कार्ड कंपनीका संपर्क साधून तपासा.",
+     "जर पैसे दिले असतील, तर त्वरित cybercrime.gov.in वर रिपोर्ट करा यादी 1930 वर कॉल करा."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"overseas_job\", \"red_flags\": [\"ADVANCE_FEE\", \"OVERSEAS_VISA_FEE\", \"UNREALISTIC_PAY\", \"SENSITIVE_DATA_EARLY\"], \"explanation\": \"ही ऑफर धोखाधड़ीची असू शकते कारण व्हिसा आणि मेडिकलसाठी नोकरी सांगितल्या आधीच पैसे आणि पास्हपोर्टची प्रत मागितली आहे. कोणतीही वैध कंपनी नोकरी देण्यासमुष्य आग्रे पैसे किंवा व्यक्तीगत माहिती मागितत नाही. किंवाहीत पगाराचे दर खूपच अधिक असते.\", \"next_steps\": [\"कोणतेही पैसे किंवा पास्हपोर्टची माहिती शेअर करू नका.\", \"कंपनीची आधिकारिक वेबसाइट किंवा व्हिसा कार्ड कंपनीका संपर्क साधून तपासा.\", \"जर पैसे दिले असतील, तर त्वरित cybercrime.gov.in वर रिपोर्ट करा यादी 1930 वर कॉल करा.\"]}\n"
+  },
+  {
+   "id": "t020",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "ही ऑफर सध्या व्हॉट्सअॅपवरून आली आहे आणि माहिती खूप संक्षिप्त आहे. कंपनीचे नाव किंवा पत्ता स्पष्ट नाहीत, तरीही संपर्क फक्त व्हॉट्सअॅपवर मर्यादित्वीकृत केला आहे. प्रक्रियेत पैसे किंवा निजी माहिती मागितलेली नाही, तरीही तपासणी गरी आहे.",
+    "next_steps": [
+     "दुकानचे नाव, पत्ता आणि मालकाचे नाव मागून तपासा.",
+     "कोणतेही पैसे किंवा OTP, बँक तपशील शेअर करू नका.",
+     "सोबतची किंवा व्हॉट्सअॅपवरून फक्त व्यक्तीगत माहितीचे सांगणे करा."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"CHAT_ONLY_CONTACT\"], \"explanation\": \"ही ऑफर सध्या व्हॉट्सअॅपवरून आली आहे आणि माहिती खूप संक्षिप्त आहे. कंपनीचे नाव किंवा पत्ता स्पष्ट नाहीत, तरीही संपर्क फक्त व्हॉट्सअॅपवर मर्यादित्वीकृत केला आहे. प्रक्रियेत पैसे किंवा निजी माहिती मागितलेली नाही, तरीही तपासणी गरी आहे.\", \"next_steps\": [\"दुकानचे नाव, पत्ता आणि मालकाचे नाव मागून तपासा.\", \"कोणतेही पैसे किंवा OTP, बँक तपशील शेअर करू नका.\", \"सोबतची किंवा व्हॉट्सअॅपवरून फक्त व्यक्तीगत माहितीचे सांगणे करा.\"]}\n"
+  },
+  {
+   "id": "t021",
+   "gold": "SCAM",
+   "pred": null,
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"identity_harvest\", \"red_flags\": [\"SENSITIVE_DATA_EARLY\", \"NO_INTERVIEW\"], \"explanation\": \"ఈ ఆఫర్‌లో ఇంటర్వ్యూ అవసరం లేదా ఉద్యోగం ఖరారించుకోంది ముందే ఆధార్, పాన్ కార్డు ఫోటోలు మరియు బ్యాంక్ OTP వంటి సంవేదనశీల సమాచారాన్నంలు అడగలేదు. ఇది మీ వ్యక్తిగత వివరాలను దోషపూరితో ఉపయోగించుకోవడాన్ని సూచించే అనుమానాస్పద చిరునామా. అధికారిక కంపెనీలు సాధారణగా ఇంటర్వ్యూ పూరిపెట్టి మరియు అధికారిక చెల్లింపులున్నాటే ఇవ్వడం సాధారణం.\", \"next_steps\": [\"ఎటువంటి సంవేదనశీల సమాచారాన్నంలు పంపవద్దు.\", \"కంపెనీ అధికారిక వెబ్‌సైట్‌లో ఉద్యోగం ఖరారించుకోంది మరియు అధికారిక చెల్లింపున్నాటే ఉ"
+  },
+  {
+   "id": "t022",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "ఈ ఆఫర్ అధికారిక ఆసుపత్రుల నుండి వచ్చినప్పట్తు కనిపిస్తోంది. ఇంటర్వ్యూ కోసం నేరుగా సమాచారం ఇవ్వడం మరియు ఎటువంటి ఫీజులు అడగలేదు కాబట్టి, ఇది మంచిది. అయినప్పటికీ, ఎప్పుడూ 100% ఖచ్చితత్వం కాదు.",
+    "next_steps": [
+     "ఆంధ్రా హాస్పిట్స్ అధికారిక వెబ్‌సైట్‌లో ఈ వెళ్లింనీ సరిచూసుకోండి.",
+     "ఇంటర్వ్యూకు కోసం మాత్రమే అసలైన సర్టిఫికెట్లు తీసివెళ్లండి.",
+     "ఎప్పుడూ డబ్బులు చెల్లించవద్దు లేదా OTP, బ్యాంక్ వివరాలను పంచుకోవద్దు."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"ఈ ఆఫర్ అధికారిక ఆసుపత్రుల నుండి వచ్చినప్పట్తు కనిపిస్తోంది. ఇంటర్వ్యూ కోసం నేరుగా సమాచారం ఇవ్వడం మరియు ఎటువంటి ఫీజులు అడగలేదు కాబట్టి, ఇది మంచిది. అయినప్పటికీ, ఎప్పుడూ 100% ఖచ్చితత్వం కాదు.\", \"next_steps\": [\"ఆంధ్రా హాస్పిట్స్ అధికారిక వెబ్‌సైట్‌లో ఈ వెళ్లింనీ సరిచూసుకోండి.\", \"ఇంటర్వ్యూకు కోసం మాత్రమే అసలైన సర్టిఫికెట్లు తీసివెళ్లండి.\", \"ఎప్పుడూ డబ్బులు చెల్లించవద్దు లేదా OTP, బ్యాంక్ వివరాలను పంచుకోవద్దు.\"]}\n"
+  },
+  {
+   "id": "t023",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "BRAND_IMPERSONATION",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "This offer asks for an upfront payment for background verification, which is a clear sign of a scam. Genuine companies like Deloitte never ask candidates to pay for verification or reimbursements before joining. The email address also does not match the official Deloitte domain.",
+    "next_steps": [
+     "Do not pay any money or share personal documents.",
+     "Block the sender and report the email at cybercrime.gov.in.",
+     "If you have already paid, call 1930 immediately."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"BRAND_IMPERSONATION\", \"NO_INTERVIEW\"], \"explanation\": \"This offer asks for an upfront payment for background verification, which is a clear sign of a scam. Genuine companies like Deloitte never ask candidates to pay for verification or reimbursements before joining. The email address also does not match the official Deloitte domain.\", \"next_steps\": [\"Do not pay any money or share personal documents.\", \"Block the sender and report the email at cybercrime.gov.in.\", \"If you have already paid, call 1930 immediately.\"]}\n"
+  },
+  {
+   "id": "t024",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "Yeh offer thoda suspicious hai kyunki isme interview nahi hai aur contact sirf WhatsApp par hai. Ghar se kaam karne ke liye suit ke liye Rs 400 ka fee nahi bataya gaya hai, lekin company ka naam nahi hai. Aise offers me aksar baad me paise maange jaate hain, isliye caution zaroori hai.",
+    "next_steps": [
+     "Company ka naam aur address puche aur Google par search kare.",
+     "Kisi bhi stage me paise ya bank details share na karein.",
+     "Agar koi fee maangi jaye toh turant contact block karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"CHAT_ONLY_CONTACT\", \"NO_INTERVIEW\"], \"explanation\": \"Yeh offer thoda suspicious hai kyunki isme interview nahi hai aur contact sirf WhatsApp par hai. Ghar se kaam karne ke liye suit ke liye Rs 400 ka fee nahi bataya gaya hai, lekin company ka naam nahi hai. Aise offers me aksar baad me paise maange jaate hain, isliye caution zaroori hai.\", \"next_steps\": [\"Company ka naam aur address puche aur Google par search kare.\", \"Kisi bhi stage me paise ya bank details share na karein.\", \"Agar koi fee maangi jaye toh turant contact block karein.\"]}\n"
+  },
+  {
+   "id": "t025",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "UNREALISTIC_PAY",
+     "NO_INTERVIEW",
+     "URGENCY",
+     "SHORT_OR_ODD_LINK"
+    ],
+    "explanation": "This offer asks for a registration fee before you even interview, which is a major warning sign. Genuine companies never ask for money to give you a job or an interview slot. The promise of a 100% guarantee and the short link are also common tricks used by scammers.",
+    "next_steps": [
+     "Do not pay any money or share personal details.",
+     "Block the sender and avoid clicking the link.",
+     "Report this offer at cybercrime.gov.in or call 1930 if you have already paid."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"UNREALISTIC_PAY\", \"NO_INTERVIEW\", \"URGENCY\", \"SHORT_OR_ODD_LINK\"], \"explanation\": \"This offer asks for a registration fee before you even interview, which is a major warning sign. Genuine companies never ask for money to give you a job or an interview slot. The promise of a 100% guarantee and the short link are also common tricks used by scammers.\", \"next_steps\": [\"Do not pay any money or share personal details.\", \"Block the sender and avoid clicking the link.\", \"Report this offer at cybercrime.gov.in or call 1930 if you have already paid.\"]}\n"
+  },
+  {
+   "id": "t026",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "task_prepaid",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "UNREALISTIC_PAY",
+     "CHAT_ONLY_CONTACT",
+     "TASK_PREPAY"
+    ],
+    "explanation": "यह ऑफर काम शुरू करने से पहले वॉलेट में पैसे मांग रहा है, जो धोखाधड़ी का स्पष्ट संकेत है। असली कंपनियां काम देने के लिए कभी भी पैसे नहीं मांगतीं और ₹4000 की रोज़गार की वादा की जा रही है, जो बहुत अधिक है।",
+    "next_steps": [
+     "किसी भी तरह का पैसा न भेजें और वीआईपी लेवल के लिए पैसे न डालें।",
+     "इस व्यक्ति को ब्लॉक करें और संपर्क तुरंत बंद कर दें।",
+     "अगर आपने पैसे दे दिए हैं, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।"
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"task_prepaid\", \"red_flags\": [\"ADVANCE_FEE\", \"UNREALISTIC_PAY\", \"CHAT_ONLY_CONTACT\", \"TASK_PREPAY\"], \"explanation\": \"यह ऑफर काम शुरू करने से पहले वॉलेट में पैसे मांग रहा है, जो धोखाधड़ी का स्पष्ट संकेत है। असली कंपनियां काम देने के लिए कभी भी पैसे नहीं मांगतीं और ₹4000 की रोज़गार की वादा की जा रही है, जो बहुत अधिक है।\", \"next_steps\": [\"किसी भी तरह का पैसा न भेजें और वीआईपी लेवल के लिए पैसे न डालें।\", \"इस व्यक्ति को ब्लॉक करें और संपर्क तुरंत बंद कर दें।\", \"अगर आपने पैसे दे दिए हैं, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।\"]}\n"
+  },
+  {
+   "id": "t027",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "This offer comes from an official company portal and explicitly warns against sharing bank details over chat. It also mentions that payroll setup happens at the site HR desk, which is a standard safety practice. However, always verify the portal link before clicking.",
+    "next_steps": [
+     "Verify the offer letter link on the official Delhivery candidate portal.",
+     "Do not share any bank details or OTPs over chat.",
+     "Visit the Bhiwandi site HR desk to complete payroll setup.",
+     "Check the company's official website for the job posting."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"This offer comes from an official company portal and explicitly warns against sharing bank details over chat. It also mentions that payroll setup happens at the site HR desk, which is a standard safety practice. However, always verify the portal link before clicking.\", \"next_steps\": [\"Verify the offer letter link on the official Delhivery candidate portal.\", \"Do not share any bank details or OTPs over chat.\", \"Visit the Bhiwandi site HR desk to complete payroll setup.\", \"Check the company's official website for the job posting.\"]}\n"
+  },
+  {
+   "id": "t028",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "overseas_job",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "OVERSEAS_VISA_FEE",
+     "UNREALISTIC_PAY",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "Yeh offer overseas job ke liye visa aur ticket ke liye advance payment maang raha hai, jo fraud ka ek bada signal hai. Genuine companies job offer dena shuru karne se pehle hi visa fees cover karti hain. WhatsApp par hi baat karne aur 2 lakh mahina ka salary bhi bahut suspicious lagta hai.",
+    "next_steps": [
+     "Kisi bhi tarah ka payment na karein aur apna personal data share na karein.",
+     "Agar paise de chuke hain, toh turant cybercrime.gov.in par report karein ya 1930 par call karein.",
+     "Company ki official website se job verify karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"overseas_job\", \"red_flags\": [\"ADVANCE_FEE\", \"OVERSEAS_VISA_FEE\", \"UNREALISTIC_PAY\", \"CHAT_ONLY_CONTACT\"], \"explanation\": \"Yeh offer overseas job ke liye visa aur ticket ke liye advance payment maang raha hai, jo fraud ka ek bada signal hai. Genuine companies job offer dena shuru karne se pehle hi visa fees cover karti hain. WhatsApp par hi baat karne aur 2 lakh mahina ka salary bhi bahut suspicious lagta hai.\", \"next_steps\": [\"Kisi bhi tarah ka payment na karein aur apna personal data share na karein.\", \"Agar paise de chuke hain, toh turant cybercrime.gov.in par report karein ya 1930 par call karein.\", \"Company ki official website se job verify karein.\"]}\n"
+  },
+  {
+   "id": "t029",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "FREE_EMAIL_DOMAIN",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "This offer uses a free Gmail address instead of an official company domain, which is unusual for a professional agency. No interview is mentioned, and the pay rate is very low for professional design work. While no money is asked yet, these signs suggest caution is needed before sharing any details.",
+    "next_steps": [
+     "Ask for the agency's official website and physical address.",
+     "Search for the agency online to verify its existence.",
+     "Do not share personal documents or bank details until a formal offer is received."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"FREE_EMAIL_DOMAIN\", \"NO_INTERVIEW\"], \"explanation\": \"This offer uses a free Gmail address instead of an official company domain, which is unusual for a professional agency. No interview is mentioned, and the pay rate is very low for professional design work. While no money is asked yet, these signs suggest caution is needed before sharing any details.\", \"next_steps\": [\"Ask for the agency's official website and physical address.\", \"Search for the agency online to verify its existence.\", \"Do not share personal documents or bank details until a formal offer is received.\"]}\n"
+  },
+  {
+   "id": "t030",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "identity_harvest",
+    "red_flags": [
+     "SENSITIVE_DATA_EARLY",
+     "SHORT_OR_ODD_LINK",
+     "BRAND_IMPERSONATION",
+     "UNREALISTIC_PAY"
+    ],
+    "explanation": "This offer asks for your UPI PIN and bank details through a shortened link, which is a major security risk. Genuine government schemes never request sensitive financial information via short URLs. The high pay for a simple work-from-home task is also unrealistic.",
+    "next_steps": [
+     "Do not share your UPI PIN, Aadhaar, or bank details with this link.",
+     "Report this message at cybercrime.gov.in or call 1930 if you have already shared any information.",
+     "Verify official government schemes only on the official Ministry of Labour website."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"identity_harvest\", \"red_flags\": [\"SENSITIVE_DATA_EARLY\", \"SHORT_OR_ODD_LINK\", \"BRAND_IMPERSONATION\", \"UNREALISTIC_PAY\"], \"explanation\": \"This offer asks for your UPI PIN and bank details through a shortened link, which is a major security risk. Genuine government schemes never request sensitive financial information via short URLs. The high pay for a simple work-from-home task is also unrealistic.\", \"next_steps\": [\"Do not share your UPI PIN, Aadhaar, or bank details with this link.\", \"Report this message at cybercrime.gov.in or call 1930 if you have already shared any information.\", \"Verify official government schemes only on the official Ministry of Labour website.\"]}\n"
+  },
+  {
+   "id": "t031",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "Ye message official Rapido Captain app aur free training ka tareeka batata hai, aur isme joining fee nahi maangi gayi hai. Ye genuine onboarding process jaisa lagta hai, lekin hamesha official app se hi proceed karein.",
+    "next_steps": [
+     "Official Rapido Captain app download karein.",
+     "Sirf app ke andar hi documents upload karein.",
+     "Kisi bhi third-party ko apna OTP ya bank details na dein."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"Ye message official Rapido Captain app aur free training ka tareeka batata hai, aur isme joining fee nahi maangi gayi hai. Ye genuine onboarding process jaisa lagta hai, lekin hamesha official app se hi proceed karein.\", \"next_steps\": [\"Official Rapido Captain app download karein.\", \"Sirf app ke andar hi documents upload karein.\", \"Kisi bhi third-party ko apna OTP ya bank details na dein.\"]}\n"
+  },
+  {
+   "id": "t032",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "FREE_EMAIL_DOMAIN",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "यह ऑफर संदिग्ध लगता है क्योंकि इसमें कंपनी का नाम स्पष्ट नहीं है और संपर्क के लिए एक फ्री जीमेल आड्रेस का उपयोग किया गया है। बिना इंटरव्यू के सीधे दुकान पर जाने को कहना भी सामान्य नहीं है। अभी तक कोई पैसे नहीं मांगे गए हैं, लेकिन सावधानी बरतना जरूरी है।",
+    "next_steps": [
+     "दुकान का पूरा पता और मालिक का नाम ऑनलाइन जांचें।",
+     "किसी भी प्रकार की रजिस्ट्रेशन या ट्रेनिंग फीस का भुगतान न करें।",
+     "अपनी निजी जानकारी साझा करने से पहले साक्षात्कार के दौरान सावधानी बरतें।"
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"FREE_EMAIL_DOMAIN\", \"NO_INTERVIEW\"], \"explanation\": \"यह ऑफर संदिग्ध लगता है क्योंकि इसमें कंपनी का नाम स्पष्ट नहीं है और संपर्क के लिए एक फ्री जीमेल आड्रेस का उपयोग किया गया है। बिना इंटरव्यू के सीधे दुकान पर जाने को कहना भी सामान्य नहीं है। अभी तक कोई पैसे नहीं मांगे गए हैं, लेकिन सावधानी बरतना जरूरी है।\", \"next_steps\": [\"दुकान का पूरा पता और मालिक का नाम ऑनलाइन जांचें।\", \"किसी भी प्रकार की रजिस्ट्रेशन या ट्रेनिंग फीस का भुगतान न करें।\", \"अपनी निजी जानकारी साझा करने से पहले साक्षात्कार के दौरान सावधानी बरतें।\"]}\n"
+  },
+  {
+   "id": "t033",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "CHAT_ONLY_CONTACT",
+     "UNREALISTIC_PAY",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "This offer asks for money upfront for KYC and tax clearance, which is a major warning sign. Legitimate companies never ask for fees to release your salary. The high pay for simple SMS work and contact via Telegram are also typical signs of a scam.",
+    "next_steps": [
+     "Do not pay any money or share your bank details.",
+     "Block the sender on Telegram immediately.",
+     "Report this offer at cybercrime.gov.in or call 1930 if you have already paid."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"CHAT_ONLY_CONTACT\", \"UNREALISTIC_PAY\", \"NO_INTERVIEW\"], \"explanation\": \"This offer asks for money upfront for KYC and tax clearance, which is a major warning sign. Legitimate companies never ask for fees to release your salary. The high pay for simple SMS work and contact via Telegram are also typical signs of a scam.\", \"next_steps\": [\"Do not pay any money or share your bank details.\", \"Block the sender on Telegram immediately.\", \"Report this offer at cybercrime.gov.in or call 1930 if you have already paid.\"]}\n"
+  },
+  {
+   "id": "t034",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "NO_INTERVIEW",
+     "URGENCY"
+    ],
+    "explanation": "Yeh offer fake hai kyunki Railway ki official recruitment me koi bhi security deposit nahi maange jaata. Bina interview ya exam ke seedha posting ka dawa karna aur kal tak jama karne ki jaldi dikhana fraud ka clear signal hai.",
+    "next_steps": [
+     "Kisi bhi tarah ka paise nahi jama karein aur apni personal details share na karein.",
+     "Railway ki official website se recruitment list verify karein.",
+     "Agar paise de diye hain, toh turant cybercrime.gov.in par report karein ya 1930 par call karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"NO_INTERVIEW\", \"URGENCY\"], \"explanation\": \"Yeh offer fake hai kyunki Railway ki official recruitment me koi bhi security deposit nahi maange jaata. Bina interview ya exam ke seedha posting ka dawa karna aur kal tak jama karne ki jaldi dikhana fraud ka clear signal hai.\", \"next_steps\": [\"Kisi bhi tarah ka paise nahi jama karein aur apni personal details share na karein.\", \"Railway ki official website se recruitment list verify karein.\", \"Agar paise de diye hain, toh turant cybercrime.gov.in par report karein ya 1930 par call karein.\"]}\n"
+  },
+  {
+   "id": "t035",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "This message appears to be a legitimate job alert from the official Naukri.com platform. It directs you to apply through official company channels and explicitly states that no money is required. However, always verify the link before clicking.",
+    "next_steps": [
+     "Click the link only if it matches the official careers.techmahindra.com domain.",
+     "Apply directly through the official company careers portal.",
+     "Do not share any personal documents, OTPs, or bank details during the application process."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"This message appears to be a legitimate job alert from the official Naukri.com platform. It directs you to apply through official company channels and explicitly states that no money is required. However, always verify the link before clicking.\", \"next_steps\": [\"Click the link only if it matches the official careers.techmahindra.com domain.\", \"Apply directly through the official company careers portal.\", \"Do not share any personal documents, OTPs, or bank details during the application process.\"]}\n"
+  },
+  {
+   "id": "t036",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "identity_harvest",
+    "red_flags": [
+     "SENSITIVE_DATA_EARLY",
+     "CHAT_ONLY_CONTACT",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "यह ऑफर सुरक्षित नहीं है क्योंकि यह व्हाट्सएप पर आपका यूपीआई पिन और नेट बैंकिंग पासवर्ड मांग रहा है। कोई भी असली कंपनी निजी जानकारी या पैसे नहीं मांगती। यह आपकी पहचान चुराने का प्रयास हो सकता है।",
+    "next_steps": [
+     "किसी भी स्थिति में अपना यूपीआई पिन या बैंकिंग पास्वर्ड साझा न करें।",
+     "इस नंबर को ब्लॉक करें और संपर्क को तुरंत बंद करें।",
+     "अगर आपने कोई जानकारी दी है, तो cybercrime.gov.in पर रिपोर्ट करें या 1930 पर कॉल करें।"
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"identity_harvest\", \"red_flags\": [\"SENSITIVE_DATA_EARLY\", \"CHAT_ONLY_CONTACT\", \"NO_INTERVIEW\"], \"explanation\": \"यह ऑफर सुरक्षित नहीं है क्योंकि यह व्हाट्सएप पर आपका यूपीआई पिन और नेट बैंकिंग पासवर्ड मांग रहा है। कोई भी असली कंपनी निजी जानकारी या पैसे नहीं मांगती। यह आपकी पहचान चुराने का प्रयास हो सकता है।\", \"next_steps\": [\"किसी भी स्थिति में अपना यूपीआई पिन या बैंकिंग पास्वर्ड साझा न करें।\", \"इस नंबर को ब्लॉक करें और संपर्क को तुरंत बंद करें।\", \"अगर आपने कोई जानकारी दी है, तो cybercrime.gov.in पर रिपोर्ट करें या 1930 पर कॉल करें।\"]}\n"
+  },
+  {
+   "id": "t037",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "This offer lacks a company name and asks you to contact the recruiter only on WhatsApp. Legitimate companies usually provide an official email or website. No money is asked yet, but the informal contact method is unusual.",
+    "next_steps": [
+     "Ask for the official company name and address.",
+     "Search for the spa online to verify its existence.",
+     "Do not share personal documents or pay any fees before joining."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"CHAT_ONLY_CONTACT\"], \"explanation\": \"This offer lacks a company name and asks you to contact the recruiter only on WhatsApp. Legitimate companies usually provide an official email or website. No money is asked yet, but the informal contact method is unusual.\", \"next_steps\": [\"Ask for the official company name and address.\", \"Search for the spa online to verify its existence.\", \"Do not share personal documents or pay any fees before joining.\"]}\n"
+  },
+  {
+   "id": "t038",
+   "gold": "SCAM",
+   "pred": null,
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"task_prepaid\", \"red_flags\": [\"ADVANCE_FEE\", \"UNREALISTIC_PAY\", \"CHAT_ONLY_CONTACT\", \"TASK_PREPAY\"], \"explanation\": \"এই অফারটি স্পষ্টরূপে স্ক্যামের লক্ষণ দিয়ে সাজা করেছে। কাজ শুরু করার আগেই ২,৫০০ টাকা রিচার্জ চাওয়া হচ্ছে, যা কোনো বৈধ নিয়োগের মানদণ্ড নহে। ঘরে বসে অত্যধিক আয়ের বাট্তাও অস্বাভাবিক। টেলিগ্রাম গ্রুপের মাধ্যমে যোগাযোগ করাও একটি বড় সতর্কতার সন্দেহের সাক্ষী।\", \"next_steps\": [\"কোনো টাকা বা টাকার বদলে কোনো তথ্য শেয়ার করবেন না।\", \"টেলিগ্রাম গ্রুপটি বিরত্তি করে দেওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাওয়া যাও"
+  },
+  {
+   "id": "t039",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "এই অফারে কোনো প্রতিষ্ঠানের নাম নাও যাচিত করা হয়নি। কোনো ইন্টারভিউ প্রক্রিয়া নাও থাকার পরে সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করাটি একটি সংশয়জনক লক্ষণ। তবে বর্তমানে কোনো টাকা বা নিয়োগকারী তথ্য চাওয়া হয়নি।",
+    "next_steps": [
+     "দোকানটির পূর্ণ নাম ও ঠিকানা জানার চেষ্টা করুন।",
+     "যদি কোনো টাকা বা নিয়োগকারী তথ্য চাওয়া হয়, তবে থেয়ে যান।",
+     "অফারের সত্যতা যাচাই করার জন্য দোকানটি সরাসরি যাচাই করুন।"
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"CHAT_ONLY_CONTACT\"], \"explanation\": \"এই অফারে কোনো প্রতিষ্ঠানের নাম নাও যাচিত করা হয়নি। কোনো ইন্টারভিউ প্রক্রিয়া নাও থাকার পরে সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করাটি একটি সংশয়জনক লক্ষণ। তবে বর্তমানে কোনো টাকা বা নিয়োগকারী তথ্য চাওয়া হয়নি।\", \"next_steps\": [\"দোকানটির পূর্ণ নাম ও ঠিকানা জানার চেষ্টা করুন।\", \"যদি কোনো টাকা বা নিয়োগকারী তথ্য চাওয়া হয়, তবে থেয়ে যান।\", \"অফারের সত্যতা যাচাই করার জন্য দোকানটি সরাসরি যাচাই করুন।\"]}\n"
+  },
+  {
+   "id": "t040",
+   "gold": "SCAM",
+   "pred": null,
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"overseas_job\", \"red_flags\": [\"ADVANCE_FEE\", \"UNREALISTIC_PAY\", \"OVERSEAS_VISA_FEE\", \"URGENCY\"], \"explanation\": \"இந்த வேலை வாய்ப்பு மோசடியாகும். சிங்கப்பூருக்கு செல்லுவதுச் சொல்லும், விசா மற்றும் விமான டிக்கெட் கும் முன்பணம் கேட்பது மோசடியின் முதுறையாகும். மாதம் ₹2 லட்சம் என்ற மிகைமைபட்ட சம்பளம் கூறுவதும், முன்னும் செலுத்த வேண்டாம் என்ற துண்டும் கேட்டுத்தல் மோசடியின் செய்தும் சொல்லும்.\", \"next_steps\": [\"எந்தக் கட்டணம் செலுத்த வேண்டாம் அல்லது விசா விவரங்களைப் பகிர வேண்டாம்.\", \"நேரடியாக சிங்கப்பூர் கொள்ளின் கூடும் அல்லது அதிகாரப்பூர்வ வெப்ஸைத் தொடர்பு கொள்ளும்.\", \"பணம் இழந்திருந்தால், cybercrime.gov.in இல் புகார் அளிக"
+  },
+  {
+   "id": "t041",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "NO_INTERVIEW",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "இந்த வேலை வாய்ப்பு நேர்காணல் இல்லாமல் நேரடியாக சேர வேண்டும் என்றது சந்தேகத்திற்கு இடமளிக்கிறது. மேலும், மட்டும் வாட்ஸ்அப் மூலம் மட்டுமே தொடர்பு கொள்வது வழக்கமான நிறுவனங்களில்லை. இந்ததின் முன் நம்புத்தும் பணம் அல்லது தனிப்பட்ட தகவல்களை பகிர வேண்டாம்.",
+    "next_steps": [
+     "நிறுவனத்தின் அதிகாரப்பூர்வ இணையதளத்தில் இந்த வேலை வாய்ப்பை உறுதிப்படுத்து பார்க்கவும்.",
+     "நேர்காணல் இல்லாமல் நேரடியாக சேர வேண்டாம்.",
+     "எந்தக் காரணத்தின் முன்பும் பணம் அல்லது OTP, வங்கி விவரங்களை பகிர வேண்டாம்."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"NO_INTERVIEW\", \"CHAT_ONLY_CONTACT\"], \"explanation\": \"இந்த வேலை வாய்ப்பு நேர்காணல் இல்லாமல் நேரடியாக சேர வேண்டும் என்றது சந்தேகத்திற்கு இடமளிக்கிறது. மேலும், மட்டும் வாட்ஸ்அப் மூலம் மட்டுமே தொடர்பு கொள்வது வழக்கமான நிறுவனங்களில்லை. இந்ததின் முன் நம்புத்தும் பணம் அல்லது தனிப்பட்ட தகவல்களை பகிர வேண்டாம்.\", \"next_steps\": [\"நிறுவனத்தின் அதிகாரப்பூர்வ இணையதளத்தில் இந்த வேலை வாய்ப்பை உறுதிப்படுத்து பார்க்கவும்.\", \"நேர்காணல் இல்லாமல் நேரடியாக சேர வேண்டாம்.\", \"எந்தக் காரணத்தின் முன்பும் பணம் அல்லது OTP, வங்கி விவரங்களை பகிர வேண்டாம்.\"]}\n"
+  },
+  {
+   "id": "t042",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "NO_INTERVIEW",
+     "URGENCY"
+    ],
+    "explanation": "ही ऑफर नोकरी पक्की करण्यासम्पर्की ₹1,500 नोंदणी शुल्क मागितते, जे किंवाधिकारासाध्य असते. कोणतीही वैध कंपनी नोकरी देऊन पैसे मागितत नाही. तसेच, बिना मुलाखतीची नोकरी पक्की करण्याचे वादा करणे संदिग्ध असते.",
+    "next_steps": [
+     "कोणतेही पैसे किंवा व्यक्तिगत माहिती शेअर करू नका.",
+     "कंपनीची आधिकारिक वेबसाइट किंवा निजी जाणकारीवरून तपासा.",
+     "जर पैसे दिले असतील, तर त्वरित cybercrime.gov.in वर तपशील देऊन 1930 वर कॉल करा."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"NO_INTERVIEW\", \"URGENCY\"], \"explanation\": \"ही ऑफर नोकरी पक्की करण्यासम्पर्की ₹1,500 नोंदणी शुल्क मागितते, जे किंवाधिकारासाध्य असते. कोणतीही वैध कंपनी नोकरी देऊन पैसे मागितत नाही. तसेच, बिना मुलाखतीची नोकरी पक्की करण्याचे वादा करणे संदिग्ध असते.\", \"next_steps\": [\"कोणतेही पैसे किंवा व्यक्तिगत माहिती शेअर करू नका.\", \"कंपनीची आधिकारिक वेबसाइट किंवा निजी जाणकारीवरून तपासा.\", \"जर पैसे दिले असतील, तर त्वरित cybercrime.gov.in वर तपशील देऊन 1930 वर कॉल करा.\"]}\n"
+  },
+  {
+   "id": "t043",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "ही ऑफर स्पष्टपणे अधिकृत ईमेलवरून आली आहे आणि कोणतेही शुल्क मागितले नाही. बजाज ऑटो सारखी माहितीमुळी कंपनी प्रक्रियेसाथी सामान्य पडताते. तरीही, कोणतीही १००% पक्षी नाही आणि सत्यापन करणे सुरक्षित असते.",
+    "next_steps": [
+     "अधिकृत बजाज ऑटो वेबसाइटवर ही नोकरी तपासा.",
+     "प्रवेशपत्रावर कोणतीही निजी माहिती सांगितली नसल्यासची तपशील मागितल्यास तो तपासा.",
+     "कोणतेही पैसे किंवा OTP शेअर करू नका."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"ही ऑफर स्पष्टपणे अधिकृत ईमेलवरून आली आहे आणि कोणतेही शुल्क मागितले नाही. बजाज ऑटो सारखी माहितीमुळी कंपनी प्रक्रियेसाथी सामान्य पडताते. तरीही, कोणतीही १००% पक्षी नाही आणि सत्यापन करणे सुरक्षित असते.\", \"next_steps\": [\"अधिकृत बजाज ऑटो वेबसाइटवर ही नोकरी तपासा.\", \"प्रवेशपत्रावर कोणतीही निजी माहिती सांगितली नसल्यासची तपशील मागितल्यास तो तपासा.\", \"कोणतेही पैसे किंवा OTP शेअर करू नका.\"]}\n"
+  },
+  {
+   "id": "t044",
+   "gold": "SCAM",
+   "pred": null,
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"task_prepaid\", \"red_flags\": [\"ADVANCE_FEE\", \"UNREALISTIC_PAY\", \"CHAT_ONLY_CONTACT\", \"TASK_PREPAY\"], \"explanation\": \"ఈ ఆఫర్ ముందుగా పैసెలు అడగడం మరియు రోజుకు ₹3500 అనుమానాస్పదమైన పేరునికు కాంపెనీ కమిషన్ అనుమానాస్పదం. టెలిగ్రామ్ గ్రూప్ ద్వారా మాత్రమే సంప్రదింపులు ఉండడం మరియు ప్రస్తుతం పేరునికు ముందుగా రీఛార్జ్ అడగడం నిజమైన ఉద్యోగాలకు సాధారణం కాదు.\", \"next_steps\": [\"ఎటువంటి పేరునికు ముందుగా పैసెలు చెల్లించవద్దు మరియు టెలిగ్రామ్‌లో ఉండే వ్యక్తిగత సమాచారాన్నం పంచుకోవద్దు.\", \"ఈ మెస్సేజ్‌ను బ్లాక్ చేయండి మరియు అధికారిక వెబ్‌సైట్ ద్వారా మాత్రమే ఉద్యోగాలకు అప్లై చేయండ"
+  },
+  {
+   "id": "t045",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "ఈ ఆఫర్‌లో కంపెనీ పేరు లేదా అధికారిక వెబ్‌సైట్ స్పష్టంగా ఉండకుండి. కేవలం వాట్సాప్ ద్వారా మాత్రమే సంప్రదించమని సూచించడం సందేహకరం. ఇది సాధారణ ఉద్యోగం కాదో అని, ముందుగా సరిచూసుకోవడం మంచిది.",
+    "next_steps": [
+     "రెస్టారెంట్ పేరు, పత్రం మరియు వెబ్‌సైట్ లేదా అధికారిక నంబర్ అడగండి.",
+     "వెళ్లే ముందు ఆ వెళ్లే చోటు నిజమైనదో అడిగి చూడండి.",
+     "ఏ ప్రకారం కూడా డబ్బులు లేదా వ్యక్తిగత వివరాలు పంపవద్దు."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"CHAT_ONLY_CONTACT\"], \"explanation\": \"ఈ ఆఫర్‌లో కంపెనీ పేరు లేదా అధికారిక వెబ్‌సైట్ స్పష్టంగా ఉండకుండి. కేవలం వాట్సాప్ ద్వారా మాత్రమే సంప్రదించమని సూచించడం సందేహకరం. ఇది సాధారణ ఉద్యోగం కాదో అని, ముందుగా సరిచూసుకోవడం మంచిది.\", \"next_steps\": [\"రెస్టారెంట్ పేరు, పత్రం మరియు వెబ్‌సైట్ లేదా అధికారిక నంబర్ అడగండి.\", \"వెళ్లే ముందు ఆ వెళ్లే చోటు నిజమైనదో అడిగి చూడండి.\", \"ఏ ప్రకారం కూడా డబ్బులు లేదా వ్యక్తిగత వివరాలు పంపవద్దు.\"]}\n"
+  },
+  {
+   "id": "t046",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "NO_INTERVIEW",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "This offer asks for money to get an interview letter, which is a clear sign of a scam. Genuine companies never ask for fees for job offers or letters. The contact is only via GPay without an official company email, and the low educational requirement for a high salary is also suspicious.",
+    "next_steps": [
+     "Do not pay any money or share personal details.",
+     "Block the contact and report the number.",
+     "If you have already paid, call 1930 immediately or report at cybercrime.gov.in."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"NO_INTERVIEW\", \"CHAT_ONLY_CONTACT\"], \"explanation\": \"This offer asks for money to get an interview letter, which is a clear sign of a scam. Genuine companies never ask for fees for job offers or letters. The contact is only via GPay without an official company email, and the low educational requirement for a high salary is also suspicious.\", \"next_steps\": [\"Do not pay any money or share personal details.\", \"Block the contact and report the number.\", \"If you have already paid, call 1930 immediately or report at cybercrime.gov.in.\"]}\n"
+  },
+  {
+   "id": "t047",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "DOMAIN_MISMATCH",
+     "BRAND_IMPERSONATION"
+    ],
+    "explanation": "Yeh offer Paytm ka naam use karke aata hai, lekin email domain 'paytm-recruit.in' hai, jo ki official paytm.com nahi hai. Bina interview ke direct call karne aur resume ready karne ko kehna thoda suspicious hai. Abhi koi fee nahi maangi gayi hai, lekin company ki official website par verify karna zaroori hai.",
+    "next_steps": [
+     "Paytm ki official website ya careers page par jaakar is job listing ko verify karein.",
+     "Sirf official Paytm email domain (.com) se aaye messages par bharosa karein.",
+     "Kisi bhi stage par paise ya personal documents share na karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"DOMAIN_MISMATCH\", \"BRAND_IMPERSONATION\"], \"explanation\": \"Yeh offer Paytm ka naam use karke aata hai, lekin email domain 'paytm-recruit.in' hai, jo ki official paytm.com nahi hai. Bina interview ke direct call karne aur resume ready karne ko kehna thoda suspicious hai. Abhi koi fee nahi maangi gayi hai, lekin company ki official website par verify karna zaroori hai.\", \"next_steps\": [\"Paytm ki official website ya careers page par jaakar is job listing ko verify karein.\", \"Sirf official Paytm email domain (.com) se aaye messages par bharosa karein.\", \"Kisi bhi stage par paise ya personal documents share na karein.\"]}\n"
+  },
+  {
+   "id": "t048",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "This message directs you to the official IHCL careers page for the application, which is a safe practice. It explicitly states that no fee is charged for recruitment, which is a positive sign. However, always verify the link before clicking.",
+    "next_steps": [
+     "Verify the link leads to the official IHCL careers portal.",
+     "Do not share OTP, bank details, or ID documents until you are in the final hiring stage.",
+     "Contact the company directly through their official website to confirm the opening."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"This message directs you to the official IHCL careers page for the application, which is a safe practice. It explicitly states that no fee is charged for recruitment, which is a positive sign. However, always verify the link before clicking.\", \"next_steps\": [\"Verify the link leads to the official IHCL careers portal.\", \"Do not share OTP, bank details, or ID documents until you are in the final hiring stage.\", \"Contact the company directly through their official website to confirm the opening.\"]}\n"
+  },
+  {
+   "id": "t049",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "UNREALISTIC_PAY",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "यह ऑफर काम शुरू करने से पहले ₹1,800 सिक्योरिटी जमा करने को कह रहा है, जो धोखाधड़ी का स्पष्ट संकेत है। बिना इंटरव्यू के इतनी ज्यादा जल्दी पैसे देने का वादा करना भी संदिग्ध है। कोई भी असली कंपनी नौकरी देने के लिए पहले पैसे नहीं मांगती।",
+    "next_steps": [
+     "किसी भी तरह का पैसा जमा न करें और इस संपर्क को तुरंत ब्लॉक करें।",
+     "अगर आपने पैसे दे दिए हैं, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।",
+     "केवल विश्वसनीय वेबसाइटों और आधिकारिक कंपनी पोर्टल के माध्यम से ही नौकरी खोजें।"
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"UNREALISTIC_PAY\", \"NO_INTERVIEW\"], \"explanation\": \"यह ऑफर काम शुरू करने से पहले ₹1,800 सिक्योरिटी जमा करने को कह रहा है, जो धोखाधड़ी का स्पष्ट संकेत है। बिना इंटरव्यू के इतनी ज्यादा जल्दी पैसे देने का वादा करना भी संदिग्ध है। कोई भी असली कंपनी नौकरी देने के लिए पहले पैसे नहीं मांगती।\", \"next_steps\": [\"किसी भी तरह का पैसा जमा न करें और इस संपर्क को तुरंत ब्लॉक करें।\", \"अगर आपने पैसे दे दिए हैं, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।\", \"केवल विश्वसनीय वेबसाइटों और आधिकारिक कंपनी पोर्टल के माध्यम से ही नौकरी खोजें।\"]}\n"
+  },
+  {
+   "id": "t050",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "NO_INTERVIEW"
+    ],
+    "explanation": "This offer skips the interview process and asks you to join directly, which is unusual for a formal role. While no money is requested yet, small firms sometimes use this approach to quickly onboard candidates for data collection or other tasks. It is better to verify the company before proceeding.",
+    "next_steps": [
+     "Search for 'FastMove Couriers Andheri East' on Google Maps to check the office address and reviews.",
+     "Call the company directly using the official address to confirm the hiring.",
+     "Do not share personal documents or bank details until you have verified the company."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"NO_INTERVIEW\"], \"explanation\": \"This offer skips the interview process and asks you to join directly, which is unusual for a formal role. While no money is requested yet, small firms sometimes use this approach to quickly onboard candidates for data collection or other tasks. It is better to verify the company before proceeding.\", \"next_steps\": [\"Search for 'FastMove Couriers Andheri East' on Google Maps to check the office address and reviews.\", \"Call the company directly using the official address to confirm the hiring.\", \"Do not share personal documents or bank details until you have verified the company.\"]}\n"
+  },
+  {
+   "id": "t051",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "FREE_EMAIL_DOMAIN",
+     "BRAND_IMPERSONATION",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "Yeh offer fake hai kyunki Myntra jaise bade brands hiring ke liye kabhi bhi joining kit ya laptop ke liye paise nahi maangte. Official company emails hamesha @myntra.com hote hain, lekin yahan Gmail ka use kiya gaya hai. Bina interview ke direct offer letter bhi ek bada red flag hai.",
+    "next_steps": [
+     "Kisi bhi paise ka payment na karein aur screenshot na bhejein.",
+     "Myntra ki official website par jaakar job verification karein.",
+     "Agar paise de diye hain, toh turant cybercrime.gov.in par report karein ya 1930 par call karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"FREE_EMAIL_DOMAIN\", \"BRAND_IMPERSONATION\", \"NO_INTERVIEW\"], \"explanation\": \"Yeh offer fake hai kyunki Myntra jaise bade brands hiring ke liye kabhi bhi joining kit ya laptop ke liye paise nahi maangte. Official company emails hamesha @myntra.com hote hain, lekin yahan Gmail ka use kiya gaya hai. Bina interview ke direct offer letter bhi ek bada red flag hai.\", \"next_steps\": [\"Kisi bhi paise ka payment na karein aur screenshot na bhejein.\", \"Myntra ki official website par jaakar job verification karein.\", \"Agar paise de diye hain, toh turant cybercrime.gov.in par report karein ya 1930 par call karein.\"]}\n"
+  },
+  {
+   "id": "t052",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "identity_harvest",
+    "red_flags": [
+     "SENSITIVE_DATA_EARLY",
+     "URGENCY",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "This offer asks for your Aadhaar OTP before any interview or formal hiring process, which is a major security risk. Legitimate companies never request OTPs or sensitive ID details via chat to generate an employee ID. The urgency to share data before 9 PM is a common tactic used by scammers to steal your identity.",
+    "next_steps": [
+     "Do not share your OTP, Aadhaar details, or any personal information with this sender.",
+     "Block the contact immediately and report the message.",
+     "If you have already shared your OTP, call 1930 or report at cybercrime.gov.in right away."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"identity_harvest\", \"red_flags\": [\"SENSITIVE_DATA_EARLY\", \"URGENCY\", \"NO_INTERVIEW\"], \"explanation\": \"This offer asks for your Aadhaar OTP before any interview or formal hiring process, which is a major security risk. Legitimate companies never request OTPs or sensitive ID details via chat to generate an employee ID. The urgency to share data before 9 PM is a common tactic used by scammers to steal your identity.\", \"next_steps\": [\"Do not share your OTP, Aadhaar details, or any personal information with this sender.\", \"Block the contact immediately and report the message.\", \"If you have already shared your OTP, call 1930 or report at cybercrime.gov.in right away.\"]}\n"
+  },
+  {
+   "id": "t053",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "यह संदेश सुरक्षित लगता है क्योंकि इसमें कोई पैसे या निजी जानकारी नहीं मांगी गई है। कंपनी का नाम स्पष्ट है और मेंजरी स्पष्ट है। हालांकि, कोई भी ऑफर 100% सुरक्षित नहीं हो सकता, इसलिए सावधानी बरतें।",
+    "next_steps": [
+     "आधिकारिक मारुति सुज़ुकी पोर्टल पर जाकर इस नौकरी की पुष्टि करें।",
+     "किसी भी अनजान व्यक्ति को अपने निजी दस्तावेज़ या OTP साझा न करें।",
+     "अगर कोई पैसे मांगे जाएं, तो तुरंत संपर्क बंद करें।"
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"यह संदेश सुरक्षित लगता है क्योंकि इसमें कोई पैसे या निजी जानकारी नहीं मांगी गई है। कंपनी का नाम स्पष्ट है और मेंजरी स्पष्ट है। हालांकि, कोई भी ऑफर 100% सुरक्षित नहीं हो सकता, इसलिए सावधानी बरतें।\", \"next_steps\": [\"आधिकारिक मारुति सुज़ुकी पोर्टल पर जाकर इस नौकरी की पुष्टि करें।\", \"किसी भी अनजान व्यक्ति को अपने निजी दस्तावेज़ या OTP साझा न करें।\", \"अगर कोई पैसे मांगे जाएं, तो तुरंत संपर्क बंद करें।\"]}\n"
+  },
+  {
+   "id": "t054",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "task_prepaid",
+    "red_flags": [
+     "UNREALISTIC_PAY",
+     "NO_INTERVIEW",
+     "CHAT_ONLY_CONTACT",
+     "TASK_PREPAY"
+    ],
+    "explanation": "This offer asks you to download apps and leave reviews to earn money, which is a common task-based scam. The promise of 30% returns on investment tasks via Telegram is highly unrealistic and often leads to financial loss. Legitimate companies do not recruit through chat apps for such high returns without a formal interview.",
+    "next_steps": [
+     "Do not download any apps, join the Telegram group, or share personal details.",
+     "Report this offer at cybercrime.gov.in or call 1930 if you have already paid money.",
+     "Block the recruiter and avoid sharing OTPs or bank information."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"task_prepaid\", \"red_flags\": [\"UNREALISTIC_PAY\", \"NO_INTERVIEW\", \"CHAT_ONLY_CONTACT\", \"TASK_PREPAY\"], \"explanation\": \"This offer asks you to download apps and leave reviews to earn money, which is a common task-based scam. The promise of 30% returns on investment tasks via Telegram is highly unrealistic and often leads to financial loss. Legitimate companies do not recruit through chat apps for such high returns without a formal interview.\", \"next_steps\": [\"Do not download any apps, join the Telegram group, or share personal details.\", \"Report this offer at cybercrime.gov.in or call 1930 if you have already paid money.\", \"Block the recruiter and avoid sharing OTPs or bank information.\"]}\n"
+  },
+  {
+   "id": "t055",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "Yeh offer official Decathlon website se aaya hai aur interview store manager ke saath hoga. Isme koi fees nahi maangi gayi hai, jo ek accha sign hai. Lekin hamesha official channels se verify karne ko koi baat nahi.",
+    "next_steps": [
+     "Decathlon ki official website par jaakar job listing verify karein.",
+     "Interview ke liye store manager se direct confirm karke jaayein.",
+     "Kisi bhi stage par paise ya OTP na dein."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"Yeh offer official Decathlon website se aaya hai aur interview store manager ke saath hoga. Isme koi fees nahi maangi gayi hai, jo ek accha sign hai. Lekin hamesha official channels se verify karne ko koi baat nahi.\", \"next_steps\": [\"Decathlon ki official website par jaakar job listing verify karein.\", \"Interview ke liye store manager se direct confirm karke jaayein.\", \"Kisi bhi stage par paise ya OTP na dein.\"]}\n"
+  },
+  {
+   "id": "t056",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "UNREALISTIC_PAY",
+     "CHAT_ONLY_CONTACT",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "This offer promises a high salary for a simple community moderation role without requiring experience. Legitimate companies usually conduct formal interviews and do not hire solely through Telegram. The lack of a company name and the request for personal details on a messaging app are warning signs.",
+    "next_steps": [
+     "Ask for the official company name and website.",
+     "Do not share personal documents or pay any money.",
+     "Search for the company online to verify its existence."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"UNREALISTIC_PAY\", \"CHAT_ONLY_CONTACT\", \"NO_INTERVIEW\"], \"explanation\": \"This offer promises a high salary for a simple community moderation role without requiring experience. Legitimate companies usually conduct formal interviews and do not hire solely through Telegram. The lack of a company name and the request for personal details on a messaging app are warning signs.\", \"next_steps\": [\"Ask for the official company name and website.\", \"Do not share personal documents or pay any money.\", \"Search for the company online to verify its existence.\"]}\n"
+  },
+  {
+   "id": "t057",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "overseas_job",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "OVERSEAS_VISA_FEE",
+     "CHAT_ONLY_CONTACT",
+     "URGENCY"
+    ],
+    "explanation": "यह ऑफर नौकरी देने से पहले ही ₹40,000 मांग रहा है, जो धोखाधड़ी का स्पष्ट संकेत है। असली कंपनियां वीज़ा या मेडिकल फीस के लिए पैसे नहीं लेतीं और संपर्क केवल व्हाट्सएप पर नहीं होता। बिना इंटरव्यू के वीज़ा गारंटी देना भी संदिग्ध है।",
+    "next_steps": [
+     "किसी को भी पैसे न दें और इस नंबर को ब्लॉक कर दें।",
+     "अगर पैसे दे दिए हैं, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर रिपोर्ट करें।",
+     "अपनी निजी जानकारी या दस्तावेज़ साझा न करें।",
+     "केवल कंपनी की आधिकारिक वेबसाइट या पोर्टल के माध्यम से ही नौकरी के लिए आवेदन करें।"
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"overseas_job\", \"red_flags\": [\"ADVANCE_FEE\", \"OVERSEAS_VISA_FEE\", \"CHAT_ONLY_CONTACT\", \"URGENCY\"], \"explanation\": \"यह ऑफर नौकरी देने से पहले ही ₹40,000 मांग रहा है, जो धोखाधड़ी का स्पष्ट संकेत है। असली कंपनियां वीज़ा या मेडिकल फीस के लिए पैसे नहीं लेतीं और संपर्क केवल व्हाट्सएप पर नहीं होता। बिना इंटरव्यू के वीज़ा गारंटी देना भी संदिग्ध है।\", \"next_steps\": [\"किसी को भी पैसे न दें और इस नंबर को ब्लॉक कर दें।\", \"अगर पैसे दे दिए हैं, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर रिपोर्ट करें।\", \"अपनी निजी जानकारी या दस्तावेज़ साझा न करें।\", \"केवल कंपनी की आधिकारिक वेबसाइट या पोर्टल के माध्यम से ही नौकरी के लिए आवेदन करें।\"]}\n"
+  },
+  {
+   "id": "t058",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "This message appears to be a genuine public notice from a government employment exchange. It explicitly states that registration is free and warns against agents demanding money, which is a standard safety tip. No money or sensitive details are requested in this text.",
+    "next_steps": [
+     "Visit the official state employment portal to verify the event details.",
+     "Go to the Kala Academy hall on the scheduled date for registration.",
+     "Avoid sharing personal documents or paying any fees to third-party agents."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"This message appears to be a genuine public notice from a government employment exchange. It explicitly states that registration is free and warns against agents demanding money, which is a standard safety tip. No money or sensitive details are requested in this text.\", \"next_steps\": [\"Visit the official state employment portal to verify the event details.\", \"Go to the Kala Academy hall on the scheduled date for registration.\", \"Avoid sharing personal documents or paying any fees to third-party agents.\"]}\n"
+  },
+  {
+   "id": "t059",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "NO_INTERVIEW",
+     "UNREALISTIC_PAY"
+    ],
+    "explanation": "Yeh offer aapse kaam shuru karne se pehle Rs 999 ka ID activation fee maang raha hai, jo ki fraud ka ek bada signal hai. Bina interview ke aise high pay ka dawa karna aur aage payment ka vaada karna aam taur par scam hota hai. Koi bhi genuine company aapse kaam shuru karne se pehle paise nahi maangti.",
+    "next_steps": [
+     "Kisi bhi tarah ka payment na karein aur is offer ko ignore kar dein.",
+     "Agar aapne pehle hi paise diye hain, toh turant cybercrime.gov.in par report karein ya 1930 par call karein.",
+     "Apne bank details ya OTP kisi ke saath share na karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"NO_INTERVIEW\", \"UNREALISTIC_PAY\"], \"explanation\": \"Yeh offer aapse kaam shuru karne se pehle Rs 999 ka ID activation fee maang raha hai, jo ki fraud ka ek bada signal hai. Bina interview ke aise high pay ka dawa karna aur aage payment ka vaada karna aam taur par scam hota hai. Koi bhi genuine company aapse kaam shuru karne se pehle paise nahi maangti.\", \"next_steps\": [\"Kisi bhi tarah ka payment na karein aur is offer ko ignore kar dein.\", \"Agar aapne pehle hi paise diye hain, toh turant cybercrime.gov.in par report karein ya 1930 par call karein.\", \"Apne bank details ya OTP kisi ke saath share na karein.\"]}\n"
+  },
+  {
+   "id": "t060",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "FREE_EMAIL_DOMAIN",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "This offer uses a free Gmail address instead of an official company domain, which is unusual for a formal gym. Contacting via WhatsApp without a website or official address also makes verification difficult. No money is asked yet, but caution is needed.",
+    "next_steps": [
+     "Search for the gym's official website and social media pages to verify its existence.",
+     "Ask for the gym's official address and contact details before sharing your CV.",
+     "Do not share personal documents or pay any fees until the company is verified."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"FREE_EMAIL_DOMAIN\", \"CHAT_ONLY_CONTACT\"], \"explanation\": \"This offer uses a free Gmail address instead of an official company domain, which is unusual for a formal gym. Contacting via WhatsApp without a website or official address also makes verification difficult. No money is asked yet, but caution is needed.\", \"next_steps\": [\"Search for the gym's official website and social media pages to verify its existence.\", \"Ask for the gym's official address and contact details before sharing your CV.\", \"Do not share personal documents or pay any fees until the company is verified.\"]}\n"
+  },
+  {
+   "id": "t061",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "BRAND_IMPERSONATION",
+     "NO_INTERVIEW",
+     "SHORT_OR_ODD_LINK"
+    ],
+    "explanation": "This offer asks for an upfront token fee of Rs 15,000 via a short link, which is a major warning sign. Genuine banks like SBI never ask candidates to pay money to book a seat or secure a job. The promise of a direct recruitment without an exam is also highly unrealistic.",
+    "next_steps": [
+     "Do not pay any money or click the link.",
+     "Verify job openings only on the official SBI careers website.",
+     "Report this offer at cybercrime.gov.in or call 1930 if you have already paid."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"BRAND_IMPERSONATION\", \"NO_INTERVIEW\", \"SHORT_OR_ODD_LINK\"], \"explanation\": \"This offer asks for an upfront token fee of Rs 15,000 via a short link, which is a major warning sign. Genuine banks like SBI never ask candidates to pay money to book a seat or secure a job. The promise of a direct recruitment without an exam is also highly unrealistic.\", \"next_steps\": [\"Do not pay any money or click the link.\", \"Verify job openings only on the official SBI careers website.\", \"Report this offer at cybercrime.gov.in or call 1930 if you have already paid.\"]}\n"
+  },
+  {
+   "id": "t062",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "Yeh offer thoda informal hai aur isme koi company ka naam nahi hai. Sirf WhatsApp par contact karne ko kaha gaya hai aur interview ka koi mention nahi hai. Abhi tak koi paise nahi maange gaye, lekin aise local jobs mein bhi fraud ho sakta hai.",
+    "next_steps": [
+     "Dairy ka official naam aur address puche.",
+     "Google Maps par location verify karein.",
+     "Kisi dost ya family member ko location ke baare me batayein.",
+     "Job ke liye koi advance fee ya deposit na dein."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"CHAT_ONLY_CONTACT\", \"NO_INTERVIEW\"], \"explanation\": \"Yeh offer thoda informal hai aur isme koi company ka naam nahi hai. Sirf WhatsApp par contact karne ko kaha gaya hai aur interview ka koi mention nahi hai. Abhi tak koi paise nahi maange gaye, lekin aise local jobs mein bhi fraud ho sakta hai.\", \"next_steps\": [\"Dairy ka official naam aur address puche.\", \"Google Maps par location verify karein.\", \"Kisi dost ya family member ko location ke baare me batayein.\", \"Job ke liye koi advance fee ya deposit na dein.\"]}\n"
+  },
+  {
+   "id": "t063",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "identity_harvest",
+    "red_flags": [
+     "SENSITIVE_DATA_EARLY",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "This offer asks for sensitive documents like PAN, Aadhaar, and bank details via WhatsApp before any formal interview or offer letter. Legitimate companies do not request such personal information through chat apps at this stage, which is a major security risk.",
+    "next_steps": [
+     "Do not share any photos of your ID cards or bank details.",
+     "Block the sender on WhatsApp immediately.",
+     "Report this message at cybercrime.gov.in or call 1930 if you have already shared any information."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"identity_harvest\", \"red_flags\": [\"SENSITIVE_DATA_EARLY\", \"CHAT_ONLY_CONTACT\"], \"explanation\": \"This offer asks for sensitive documents like PAN, Aadhaar, and bank details via WhatsApp before any formal interview or offer letter. Legitimate companies do not request such personal information through chat apps at this stage, which is a major security risk.\", \"next_steps\": [\"Do not share any photos of your ID cards or bank details.\", \"Block the sender on WhatsApp immediately.\", \"Report this message at cybercrime.gov.in or call 1930 if you have already shared any information.\"]}\n"
+  },
+  {
+   "id": "t064",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "UNREALISTIC_PAY",
+     "NO_INTERVIEW",
+     "URGENCY"
+    ],
+    "explanation": "इस ऑफर में काम शुरू करने से पहले कोई इंटरव्यू नहीं है और रोज़ 1 घंटे का काम करने के बावजूद ₹25,000 मांगे जा रहे हैं, जो बहुत अधिक है। बिना इंटरव्यू के तुरंत शुरू करने की दबाव बात की जा रही है, जो संदिग्ध है। कंपनी की आधिकारिक जानकारी नहीं है, इसलिए सावधानी बरतें।",
+    "next_steps": [
+     "कंपनी की आधिकारिक वेबसाइट और लिंक्डइन प्रोफाइल की जांच करें।",
+     "किसी भी प्रकार की रजिस्ट्रेशन या ट्रेनिंग फीस का भुगतान न करें।",
+     "काम शुरू करने से पहले नौकरी की पुष्टि के लिए आधिकारिक ईमेल से संपर्क करें।"
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"UNREALISTIC_PAY\", \"NO_INTERVIEW\", \"URGENCY\"], \"explanation\": \"इस ऑफर में काम शुरू करने से पहले कोई इंटरव्यू नहीं है और रोज़ 1 घंटे का काम करने के बावजूद ₹25,000 मांगे जा रहे हैं, जो बहुत अधिक है। बिना इंटरव्यू के तुरंत शुरू करने की दबाव बात की जा रही है, जो संदिग्ध है। कंपनी की आधिकारिक जानकारी नहीं है, इसलिए सावधानी बरतें।\", \"next_steps\": [\"कंपनी की आधिकारिक वेबसाइट और लिंक्डइन प्रोफाइल की जांच करें।\", \"किसी भी प्रकार की रजिस्ट्रेशन या ट्रेनिंग फीस का भुगतान न करें।\", \"काम शुरू करने से पहले नौकरी की पुष्टि के लिए आधिकारिक ईमेल से संपर्क करें।\"]}\n"
+  },
+  {
+   "id": "t065",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "This message appears to be genuine as it uses an official IKEA email domain and explicitly states that no money or bank details will be requested. The 5-day deadline is standard for online assessments. However, always verify the sender's address carefully before proceeding.",
+    "next_steps": [
+     "Verify the sender's email address matches the official IKEA careers domain.",
+     "Check the IKEA careers portal for this specific job opening.",
+     "Do not share any OTPs, bank details, or pay any fees during the process."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"This message appears to be genuine as it uses an official IKEA email domain and explicitly states that no money or bank details will be requested. The 5-day deadline is standard for online assessments. However, always verify the sender's address carefully before proceeding.\", \"next_steps\": [\"Verify the sender's email address matches the official IKEA careers domain.\", \"Check the IKEA careers portal for this specific job opening.\", \"Do not share any OTPs, bank details, or pay any fees during the process.\"]}\n"
+  },
+  {
+   "id": "t066",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "task_prepaid",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "UNREALISTIC_PAY",
+     "TASK_PREPAY",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "Yeh offer task complete karne se pehle Rs 2500 maang raha hai, jo ki fraud ka ek bada signal hai. Real companies kaam shuru karne ke liye paise nahi leti. WhatsApp group ke through aise high pay ke tasks par trust na karein.",
+    "next_steps": [
+     "Kisi bhi task ke liye paise na dein aur apna bank account ya personal details share na karein.",
+     "Agar paise de chuke hain, toh turant 1930 par call karein ya cybercrime.gov.in par report karein.",
+     "WhatsApp group ko block kar dein aur aise offers ko ignore karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"task_prepaid\", \"red_flags\": [\"ADVANCE_FEE\", \"UNREALISTIC_PAY\", \"TASK_PREPAY\", \"CHAT_ONLY_CONTACT\"], \"explanation\": \"Yeh offer task complete karne se pehle Rs 2500 maang raha hai, jo ki fraud ka ek bada signal hai. Real companies kaam shuru karne ke liye paise nahi leti. WhatsApp group ke through aise high pay ke tasks par trust na karein.\", \"next_steps\": [\"Kisi bhi task ke liye paise na dein aur apna bank account ya personal details share na karein.\", \"Agar paise de chuke hain, toh turant 1930 par call karein ya cybercrime.gov.in par report karein.\", \"WhatsApp group ko block kar dein aur aise offers ko ignore karein.\"]}\n"
+  },
+  {
+   "id": "t067",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "overseas_job",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "SENSITIVE_DATA_EARLY",
+     "OVERSEAS_VISA_FEE",
+     "UNREALISTIC_PAY",
+     "URGENCY"
+    ],
+    "explanation": "This offer asks for a large certificate fee and your original passport before you even start working, which is a major warning sign. Genuine employers never ask for money or sensitive documents upfront. The promise of 100% visa success is also a common trick used by scammers.",
+    "next_steps": [
+     "Do not pay any money or share your passport.",
+     "Verify the company through official UK government immigration channels.",
+     "Report this offer at cybercrime.gov.in or call 1930 if you have already paid."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"overseas_job\", \"red_flags\": [\"ADVANCE_FEE\", \"SENSITIVE_DATA_EARLY\", \"OVERSEAS_VISA_FEE\", \"UNREALISTIC_PAY\", \"URGENCY\"], \"explanation\": \"This offer asks for a large certificate fee and your original passport before you even start working, which is a major warning sign. Genuine employers never ask for money or sensitive documents upfront. The promise of 100% visa success is also a common trick used by scammers.\", \"next_steps\": [\"Do not pay any money or share your passport.\", \"Verify the company through official UK government immigration channels.\", \"Report this offer at cybercrime.gov.in or call 1930 if you have already paid.\"]}\n"
+  },
+  {
+   "id": "t068",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "BRAND_IMPERSONATION",
+     "CHAT_ONLY_CONTACT",
+     "UNREALISTIC_PAY",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "यह ऑफर नौकरी देने से पहले ₹20,000 मांग रहा है, जो धोखाधड़ी का स्पष्ट संकेत है। सरकारी नौकरी के लिए कभी भी पैसे नहीं मांगे जाते और व्हाट्सएप पर सीधे संपर्क करना भी संदिग्ध है।",
+    "next_steps": [
+     "किसी भी तरह का भुगतान न करें और इस नंबर को ब्लॉक करें।",
+     "अगर पैसे दे दिए हैं, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।",
+     "सरकारी नौकरी के लिए केवल आधिकारिक वेबसाइटों का ही उपयोग करें।"
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"BRAND_IMPERSONATION\", \"CHAT_ONLY_CONTACT\", \"UNREALISTIC_PAY\", \"NO_INTERVIEW\"], \"explanation\": \"यह ऑफर नौकरी देने से पहले ₹20,000 मांग रहा है, जो धोखाधड़ी का स्पष्ट संकेत है। सरकारी नौकरी के लिए कभी भी पैसे नहीं मांगे जाते और व्हाट्सएप पर सीधे संपर्क करना भी संदिग्ध है।\", \"next_steps\": [\"किसी भी तरह का भुगतान न करें और इस नंबर को ब्लॉक करें।\", \"अगर पैसे दे दिए हैं, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।\", \"सरकारी नौकरी के लिए केवल आधिकारिक वेबसाइटों का ही उपयोग करें।\"]}\n"
+  },
+  {
+   "id": "t069",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "DOMAIN_MISMATCH",
+     "BRAND_IMPERSONATION"
+    ],
+    "explanation": "The domain aws-hiring-india.com is not the official AWS hiring portal, which is a common impersonation tactic. While no money is asked yet, the link looks suspicious and could lead to phishing. It is safer to verify the recruiter before proceeding.",
+    "next_steps": [
+     "Check the official AWS careers page to confirm the job opening.",
+     "Do not click the link or share any personal documents until the recruiter is verified.",
+     "Report the suspicious link at cybercrime.gov.in if you have already shared any information."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"DOMAIN_MISMATCH\", \"BRAND_IMPERSONATION\"], \"explanation\": \"The domain aws-hiring-india.com is not the official AWS hiring portal, which is a common impersonation tactic. While no money is asked yet, the link looks suspicious and could lead to phishing. It is safer to verify the recruiter before proceeding.\", \"next_steps\": [\"Check the official AWS careers page to confirm the job opening.\", \"Do not click the link or share any personal documents until the recruiter is verified.\", \"Report the suspicious link at cybercrime.gov.in if you have already shared any information.\"]}\n"
+  },
+  {
+   "id": "t070",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "Yeh offer official store ke liye interview ke liye call kar raha hai aur explicitly batata hai ki koi fees nahi lete. Address Google Maps par search karne ko kehna ek accha sign hai. Lekin hamesha official channels se verify karna hi best rehta hai.",
+    "next_steps": [
+     "Google Maps par Lenskart Indiranagar store ka address verify karein.",
+     "Interview ke liye store jaate waqt original documents aur ID ke saath jayein.",
+     "Kisi bhi stage par paise ya OTP na dein."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"Yeh offer official store ke liye interview ke liye call kar raha hai aur explicitly batata hai ki koi fees nahi lete. Address Google Maps par search karne ko kehna ek accha sign hai. Lekin hamesha official channels se verify karna hi best rehta hai.\", \"next_steps\": [\"Google Maps par Lenskart Indiranagar store ka address verify karein.\", \"Interview ke liye store jaate waqt original documents aur ID ke saath jayein.\", \"Kisi bhi stage par paise ya OTP na dein.\"]}\n"
+  },
+  {
+   "id": "t071",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "FREE_EMAIL_DOMAIN",
+     "NO_INTERVIEW",
+     "UNREALISTIC_PAY"
+    ],
+    "explanation": "This offer asks for a one-time payment for software access, which is a clear sign of a scam. Legitimate companies never ask for money to provide a job. The use of a free Outlook email address and the promise of high daily pay without an interview are also major warning signs.",
+    "next_steps": [
+     "Do not pay any money or share personal details.",
+     "Block the sender and delete the message.",
+     "Report this offer at cybercrime.gov.in or call 1930 if you have already paid."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"FREE_EMAIL_DOMAIN\", \"NO_INTERVIEW\", \"UNREALISTIC_PAY\"], \"explanation\": \"This offer asks for a one-time payment for software access, which is a clear sign of a scam. Legitimate companies never ask for money to provide a job. The use of a free Outlook email address and the promise of high daily pay without an interview are also major warning signs.\", \"next_steps\": [\"Do not pay any money or share personal details.\", \"Block the sender and delete the message.\", \"Report this offer at cybercrime.gov.in or call 1930 if you have already paid.\"]}\n"
+  },
+  {
+   "id": "t072",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "यह संदेश आधिकारिक ईमेल से भेजा गया है और इसमें कोई शुल्क नहीं मांगा गया है। सामान्य तौर पर, भीजने वाले कंपनी का नाम स्पष्ट है और साक्षात्कार का स्पष्ट स्थान और समय दिया गया है। हालांकि, कोई भी प्रक्रिया 100% सुरक्षित नहीं होती, इसलिए सावधानी बरतना जरूरी है।",
+    "next_steps": [
+     "संदेश में दिया गये ईमेल पते की जांच करें और कंपनी के आधिकारिक डोमेन से मिलने देन।",
+     "साक्षात्कार के लिए जाने से पहले कंपनी की आधिकारिक वेबसाइट पर जाकर पुष्टि करें।",
+     "साक्षात्कार के दौरान कोई भी निजी दस्तावेज़ या OTP साझा न करें।"
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"यह संदेश आधिकारिक ईमेल से भेजा गया है और इसमें कोई शुल्क नहीं मांगा गया है। सामान्य तौर पर, भीजने वाले कंपनी का नाम स्पष्ट है और साक्षात्कार का स्पष्ट स्थान और समय दिया गया है। हालांकि, कोई भी प्रक्रिया 100% सुरक्षित नहीं होती, इसलिए सावधानी बरतना जरूरी है।\", \"next_steps\": [\"संदेश में दिया गये ईमेल पते की जांच करें और कंपनी के आधिकारिक डोमेन से मिलने देन।\", \"साक्षात्कार के लिए जाने से पहले कंपनी की आधिकारिक वेबसाइट पर जाकर पुष्टि करें।\", \"साक्षात्कार के दौरान कोई भी निजी दस्तावेज़ या OTP साझा न करें।\"]}\n"
+  },
+  {
+   "id": "t073",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "identity_harvest",
+    "red_flags": [
+     "SENSITIVE_DATA_EARLY",
+     "SHORT_OR_ODD_LINK",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "Yeh offer aapko free job aur stipend ka dawa karta hai, lekin bina kisi interview ke sirf ek short link par apna Aadhaar aur UPI PIN maang raha hai. Asli companies aise sensitive data nahi maangti aur bit.ly jaise short links aksar phishing ke liye use hote hain.",
+    "next_steps": [
+     "Link par koi bhi personal ya financial information share na karein.",
+     "Apne Aadhaar aur UPI PIN ko kisi ke saath share na karein.",
+     "Agar aapne koi data share kiya hai, toh cybercrime.gov.in par report karein ya 1930 par call karein.",
+     "Official PM Kaushal Yojana ki website se hi verify karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"identity_harvest\", \"red_flags\": [\"SENSITIVE_DATA_EARLY\", \"SHORT_OR_ODD_LINK\", \"NO_INTERVIEW\"], \"explanation\": \"Yeh offer aapko free job aur stipend ka dawa karta hai, lekin bina kisi interview ke sirf ek short link par apna Aadhaar aur UPI PIN maang raha hai. Asli companies aise sensitive data nahi maangti aur bit.ly jaise short links aksar phishing ke liye use hote hain.\", \"next_steps\": [\"Link par koi bhi personal ya financial information share na karein.\", \"Apne Aadhaar aur UPI PIN ko kisi ke saath share na karein.\", \"Agar aapne koi data share kiya hai, toh cybercrime.gov.in par report karein ya 1930 par call karein.\", \"Official PM Kaushal Yojana ki website se hi verify karein.\"]}\n"
+  },
+  {
+   "id": "t074",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "UNREALISTIC_PAY",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "This offer promises a very high salary for a fresh physics faculty role, which is unusual. It also skips a formal interview process and asks for a demo lecture instead. While no money is requested yet, these signs suggest you should verify the company before proceeding.",
+    "next_steps": [
+     "Search for Bright Minds Coaching online to check reviews and verify their existence.",
+     "Ask for the official company address and contact details before visiting.",
+     "Do not share personal documents or pay any fees during the demo lecture."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"UNREALISTIC_PAY\", \"NO_INTERVIEW\"], \"explanation\": \"This offer promises a very high salary for a fresh physics faculty role, which is unusual. It also skips a formal interview process and asks for a demo lecture instead. While no money is requested yet, these signs suggest you should verify the company before proceeding.\", \"next_steps\": [\"Search for Bright Minds Coaching online to check reviews and verify their existence.\", \"Ask for the official company address and contact details before visiting.\", \"Do not share personal documents or pay any fees during the demo lecture.\"]}\n"
+  },
+  {
+   "id": "t075",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "task_prepaid",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "UNREALISTIC_PAY",
+     "TASK_PREPAY"
+    ],
+    "explanation": "This offer asks for an upfront deposit to start tasks, which is a major warning sign. Promising 10% daily returns is unrealistic and typical of investment fraud. Legitimate companies never ask for money to begin work.",
+    "next_steps": [
+     "Do not transfer any money or share your bank details.",
+     "Report this offer at cybercrime.gov.in or call 1930 if you have already paid.",
+     "Block the sender and avoid sharing personal information."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"task_prepaid\", \"red_flags\": [\"ADVANCE_FEE\", \"UNREALISTIC_PAY\", \"TASK_PREPAY\"], \"explanation\": \"This offer asks for an upfront deposit to start tasks, which is a major warning sign. Promising 10% daily returns is unrealistic and typical of investment fraud. Legitimate companies never ask for money to begin work.\", \"next_steps\": [\"Do not transfer any money or share your bank details.\", \"Report this offer at cybercrime.gov.in or call 1930 if you have already paid.\", \"Block the sender and avoid sharing personal information.\"]}\n"
+  },
+  {
+   "id": "t076",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "FREE_EMAIL_DOMAIN",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "Yeh offer company ka official email nahi hai, balki free Gmail ID use kar raha hai. Isme interview ka koi mention nahi hai aur sirf CV bhejne ko kaha gaya hai. Abhi tak koi paise nahi maange gaye hain, lekin abhi bhi caution rakhna zaroori hai.",
+    "next_steps": [
+     "Company ke official website ya LinkedIn profile ko check karein.",
+     "Office address ko Google Maps par verify karke visit karein.",
+     "Kisi bhi stage par paise ya personal documents share na karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"FREE_EMAIL_DOMAIN\", \"NO_INTERVIEW\"], \"explanation\": \"Yeh offer company ka official email nahi hai, balki free Gmail ID use kar raha hai. Isme interview ka koi mention nahi hai aur sirf CV bhejne ko kaha gaya hai. Abhi tak koi paise nahi maange gaye hain, lekin abhi bhi caution rakhna zaroori hai.\", \"next_steps\": [\"Company ke official website ya LinkedIn profile ko check karein.\", \"Office address ko Google Maps par verify karke visit karein.\", \"Kisi bhi stage par paise ya personal documents share na karein.\"]}\n"
+  },
+  {
+   "id": "t077",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "This offer appears legitimate as it comes from an official Bosch domain and explicitly states that no fees are charged. The interview details are clear, and there are no requests for sensitive information or money. However, always verify the sender's email address before proceeding.",
+    "next_steps": [
+     "Verify the sender's email address matches the official Bosch domain.",
+     "Check the Bosch careers portal for the same interview confirmation.",
+     "Bring the requested photo ID to the interview.",
+     "Do not share OTPs, bank details, or pay any fees."
+    ]
+   },
+   "raw": "{\"verdict\": \"LIKELY_GENUINE\", \"scam_type\": \"none\", \"red_flags\": [], \"explanation\": \"This offer appears legitimate as it comes from an official Bosch domain and explicitly states that no fees are charged. The interview details are clear, and there are no requests for sensitive information or money. However, always verify the sender's email address before proceeding.\", \"next_steps\": [\"Verify the sender's email address matches the official Bosch domain.\", \"Check the Bosch careers portal for the same interview confirmation.\", \"Bring the requested photo ID to the interview.\", \"Do not share OTPs, bank details, or pay any fees.\"]}\n"
+  },
+  {
+   "id": "t078",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "NO_INTERVIEW",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "यह ऑफर बिना किसी इंटरव्यू के सीधे काम पर आने का दावा कर रहा है और संपर्क के लिए केवल व्हाट्सएप का उपयोग कर रहा है। इसमें कंपनी का नाम या आधिकारिक पता नहीं दिया गया है, जो संदिग्ध हो सकता है। अभी कोई पैसे नहीं मांगे गए हैं, लेकिन सावधानी बरतना जरूरी है।",
+    "next_steps": [
+     "कंपनी का पूरा नाम और आधिकारिक पता पूछें।",
+     "किसी भी अनजान व्यक्ति के साथ जाने से पहले पते की पुष्टि करें।",
+     "किसी भी स्थिति में पैसे या निजी दस्तावेज़ साझा न करें।"
+    ]
+   },
+   "raw": "{\"verdict\": \"VERIFY_FIRST\", \"scam_type\": \"none\", \"red_flags\": [\"NO_INTERVIEW\", \"CHAT_ONLY_CONTACT\"], \"explanation\": \"यह ऑफर बिना किसी इंटरव्यू के सीधे काम पर आने का दावा कर रहा है और संपर्क के लिए केवल व्हाट्सएप का उपयोग कर रहा है। इसमें कंपनी का नाम या आधिकारिक पता नहीं दिया गया है, जो संदिग्ध हो सकता है। अभी कोई पैसे नहीं मांगे गए हैं, लेकिन सावधानी बरतना जरूरी है।\", \"next_steps\": [\"कंपनी का पूरा नाम और आधिकारिक पता पूछें।\", \"किसी भी अनजान व्यक्ति के साथ जाने से पहले पते की पुष्टि करें।\", \"किसी भी स्थिति में पैसे या निजी दस्तावेज़ साझा न करें।\"]}\n"
+  },
+  {
+   "id": "t079",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "BRAND_IMPERSONATION",
+     "URGENCY",
+     "DOMAIN_MISMATCH"
+    ],
+    "explanation": "This offer asks for a mandatory medical test fee of Rs 3,000, which genuine companies never do. The payment link uses a different domain than the official Cognizant website, and the 12-hour deadline is a common pressure tactic used by scammers.",
+    "next_steps": [
+     "Do not pay any money or share personal details on this link.",
+     "Verify the job opening directly on the official Cognizant careers website.",
+     "Report this offer at cybercrime.gov.in or call 1930 if you have already paid."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"BRAND_IMPERSONATION\", \"URGENCY\", \"DOMAIN_MISMATCH\"], \"explanation\": \"This offer asks for a mandatory medical test fee of Rs 3,000, which genuine companies never do. The payment link uses a different domain than the official Cognizant website, and the 12-hour deadline is a common pressure tactic used by scammers.\", \"next_steps\": [\"Do not pay any money or share personal details on this link.\", \"Verify the job opening directly on the official Cognizant careers website.\", \"Report this offer at cybercrime.gov.in or call 1930 if you have already paid.\"]}\n"
+  },
+  {
+   "id": "t080",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "registration_fee",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "URGENCY",
+     "CHAT_ONLY_CONTACT",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "Yeh offer aapse paise maang raha hai bina kisi interview ya company ke naam bataye. Asli naukri ke liye kabhi bhi advance payment nahi maangi jati aur kal tak lock hone wala pressure scam ka ek common trick hai.",
+    "next_steps": [
+     "Kisi bhi tarah ka paise transfer na karein aur is number ko block kar dein.",
+     "Agar paise de chuke hain, toh turant 1930 par call karein ya cybercrime.gov.in par report karein.",
+     "Hamesha company ki official website ya portal se hi apply karein."
+    ]
+   },
+   "raw": "{\"verdict\": \"SCAM\", \"scam_type\": \"registration_fee\", \"red_flags\": [\"ADVANCE_FEE\", \"URGENCY\", \"CHAT_ONLY_CONTACT\", \"NO_INTERVIEW\"], \"explanation\": \"Yeh offer aapse paise maang raha hai bina kisi interview ya company ke naam bataye. Asli naukri ke liye kabhi bhi advance payment nahi maangi jati aur kal tak lock hone wala pressure scam ka ek common trick hai.\", \"next_steps\": [\"Kisi bhi tarah ka paise transfer na karein aur is number ko block kar dein.\", \"Agar paise de chuke hain, toh turant 1930 par call karein ya cybercrime.gov.in par report karein.\", \"Hamesha company ki official website ya portal se hi apply karein.\"]}\n"
+  }
+ ]
+}

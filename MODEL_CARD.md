@@ -42,10 +42,26 @@ There are 80 job offers in English, Hinglish, Hindi, Bengali, Tamil, Marathi and
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Qwen3.5-397B zero-shot (reference, ~100x larger) | 0.925 | 0.902 | 1.0 | 0.0 | 0.87 | 1.0 | 0.988 |
 | Rules baseline (original NaukriShield) | 0.80 | 0.791 | 0.775 | 0.105 | 0.695 | 1.0 | 0.637 |
-| Qwen3.5-4B base zero-shot | run `eval/kaggle_eval.ipynb` | | | | | | |
-| **NaukriShield-Tiny (this model)** | run `eval/kaggle_eval.ipynb` | | | | | | |
+| Qwen3.5-4B base zero-shot | 0.825 | 0.796 | 0.975 | 0.0 | 0.751 | 0.988 | 0.962 |
+| **NaukriShield-Tiny (this model)** | **0.938** | **0.978** | 0.875 | 0.0 | **0.807** | 0.938 | **1.0** |
 
-Base vs tuned rows come from the Kaggle GPU notebook in the repo; `results/RESULTS.md` holds the latest numbers.
+All rows were measured on a Colab T4 GPU with `eval/kaggle_eval.ipynb`. Full per-offer predictions are in `results/`.
+
+**What changed with tuning:** verdict accuracy went from 82.5% to **93.8%** (+11.3 points), macro-F1 from 0.796 to **0.978**, and red-flag F1 from 0.751 to 0.807. The answer now comes back in the offer's own language and script **100%** of the time, up from 96.2%. That beats the 397B reference (92.5%) on verdict accuracy, with a model about 100x smaller. False alarms on genuine offers stayed at 0%, and no answer told the user to pay.
+
+**Where it still fails:** all 75 complete answers had the correct verdict. The other 5 (2 Tamil, 2 Telugu, 1 Bengali, all scams) were cut off at the 400-token output limit, because Indic scripts use far more tokens per word, and one of them looped on a repeated word. Each truncated answer had already written the correct `"verdict": "SCAM"` before it was cut, but the evaluation scores it as invalid JSON. That is why scam recall reads 0.875 and valid JSON 0.938. Allow 700+ new tokens for regional languages.
+
+| Language | Base 4B | NaukriShield-Tiny |
+|---|---:|---:|
+| English | 0.882 | **1.0** |
+| Hindi | 0.615 | **1.0** |
+| Hinglish | 0.882 | **1.0** |
+| Marathi | 1.0 | 1.0 |
+| Bengali | 0.75 | 0.75 |
+| Tamil | 0.75 | 0.5 |
+| Telugu | 0.75 | 0.5 |
+
+Bengali, Tamil, Telugu and Marathi have only 4 test offers each, and the Tamil and Telugu drops are entirely the truncation issue above.
 
 **Dataset quality (Adaption custom rubric, 0-10):** adapted rows scored 5.6 on 99 sampled rows.
 
