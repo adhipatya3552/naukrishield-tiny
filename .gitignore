@@ -1,0 +1,9 @@
+.env
+runs/
+model/
+release/
+__pycache__/
+.ruff_cache/
+data/build/adapted*.jsonl
+data/build/seed_balance.csv
+results/tmp-*

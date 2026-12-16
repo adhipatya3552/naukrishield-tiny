@@ -1,0 +1,1331 @@
+{
+ "name": "rules-baseline",
+ "backend": "rules",
+ "model": null,
+ "adapter": null,
+ "metrics": {
+  "n": 80,
+  "verdict_accuracy": 0.8,
+  "verdict_macro_f1": 0.791,
+  "scam_recall": 0.775,
+  "genuine_false_alarm_rate": 0.105,
+  "scam_missed_as_genuine": 0.0,
+  "red_flag_micro_f1": 0.695,
+  "valid_json_rate": 1.0,
+  "same_language_rate": 0.637,
+  "unsafe_pay_advice": 0,
+  "scam_mentions_1930_rate": 0.0,
+  "accuracy_by_language": {
+   "bn": 1.0,
+   "en": 0.824,
+   "hi": 0.615,
+   "hinglish": 0.706,
+   "mr": 1.0,
+   "ta": 1.0,
+   "te": 1.0
+  },
+  "per_class": {
+   "SCAM": {
+    "precision": 0.939,
+    "recall": 0.775,
+    "f1": 0.849
+   },
+   "VERIFY_FIRST": {
+    "precision": 0.64,
+    "recall": 0.762,
+    "f1": 0.696
+   },
+   "LIKELY_GENUINE": {
+    "precision": 0.773,
+    "recall": 0.895,
+    "f1": 0.829
+   }
+  },
+  "median_latency_s": 0.0,
+  "confusion": {
+   "SCAM->SCAM": 31,
+   "LIKELY_GENUINE->LIKELY_GENUINE": 17,
+   "SCAM->VERIFY_FIRST": 9,
+   "VERIFY_FIRST->VERIFY_FIRST": 16,
+   "VERIFY_FIRST->LIKELY_GENUINE": 5,
+   "LIKELY_GENUINE->SCAM": 2
+  }
+ },
+ "predictions": [
+  {
+   "id": "t001",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "FREE_EMAIL_DOMAIN"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t002",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t003",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t004",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t005",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t006",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "SENSITIVE_DATA_EARLY"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t007",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "URGENCY",
+     "OVERSEAS_VISA_FEE"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t008",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t009",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t010",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t011",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t012",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t013",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t014",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t015",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "URGENCY",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t016",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t017",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "TASK_PREPAY",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t018",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t019",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "OVERSEAS_VISA_FEE"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t020",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t021",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "SENSITIVE_DATA_EARLY",
+     "URGENCY",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t022",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t023",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t024",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t025",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "SHORT_OR_ODD_LINK"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t026",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "TASK_PREPAY",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t027",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t028",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "OVERSEAS_VISA_FEE",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t029",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "FREE_EMAIL_DOMAIN",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t030",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "SENSITIVE_DATA_EARLY",
+     "SHORT_OR_ODD_LINK"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t031",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t032",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "FREE_EMAIL_DOMAIN"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t033",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t034",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t035",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t036",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t037",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t038",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "TASK_PREPAY",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t039",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t040",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "URGENCY",
+     "OVERSEAS_VISA_FEE"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t041",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t042",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "URGENCY",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t043",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t044",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "TASK_PREPAY",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t045",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t046",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t047",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t048",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t049",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t050",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "NO_INTERVIEW"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t051",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "FREE_EMAIL_DOMAIN"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t052",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "SENSITIVE_DATA_EARLY",
+     "URGENCY"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t053",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t054",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "TASK_PREPAY",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t055",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t056",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t057",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "OVERSEAS_VISA_FEE",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t058",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t059",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "NO_INTERVIEW"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t060",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "FREE_EMAIL_DOMAIN",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t061",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "SHORT_OR_ODD_LINK"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t062",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t063",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "SENSITIVE_DATA_EARLY",
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t064",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t065",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t066",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t067",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t068",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t069",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t070",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t071",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE",
+     "FREE_EMAIL_DOMAIN",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t072",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "SENSITIVE_DATA_EARLY"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t073",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "SENSITIVE_DATA_EARLY",
+     "SHORT_OR_ODD_LINK"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t074",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t075",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "SCAM",
+    "scam_type": "none",
+    "red_flags": [
+     "ADVANCE_FEE"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t076",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "FREE_EMAIL_DOMAIN"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t077",
+   "gold": "LIKELY_GENUINE",
+   "pred": {
+    "verdict": "LIKELY_GENUINE",
+    "scam_type": "none",
+    "red_flags": [],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t078",
+   "gold": "VERIFY_FIRST",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT",
+     "NO_INTERVIEW"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t079",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "URGENCY"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  },
+  {
+   "id": "t080",
+   "gold": "SCAM",
+   "pred": {
+    "verdict": "VERIFY_FIRST",
+    "scam_type": "none",
+    "red_flags": [
+     "CHAT_ONLY_CONTACT"
+    ],
+    "explanation": "rule-based check",
+    "next_steps": [
+     "verify on the official website"
+    ]
+   },
+   "raw": ""
+  }
+ ]
+}
