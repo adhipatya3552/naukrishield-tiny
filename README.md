@@ -29,3 +29,10 @@ Visualize (in the Adaption app): explore the adapted dataset and screenshot the 
 - `eval/evaluate.py`: metrics; `results/RESULTS.md`: comparison table
 
 Note: the rules baseline's regex was written alongside the test set, so it is an optimistic baseline.
+
+## Releases
+- GitHub: https://github.com/adhipatya3552/naukrishield-tiny
+- Hugging Face model: https://huggingface.co/adhipatya03/naukrishield-tiny
+- Hugging Face dataset: https://huggingface.co/datasets/adhipatya03/naukrishield-job-offers
+- Kaggle model: https://www.kaggle.com/models/adhipatyasaxena/naukrishield-tiny
+- Kaggle dataset: https://www.kaggle.com/datasets/adhipatyasaxena/naukrishield-job-offers

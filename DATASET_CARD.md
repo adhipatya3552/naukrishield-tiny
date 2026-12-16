@@ -1,5 +1,5 @@
 ---
-license: cc-by-4.0
+license: cc-by-sa-4.0
 language: [en, hi, bn, ta, te, mr]
 task_categories: [text-classification, text-generation]
 tags: [scam-detection, job-scams, india, multilingual, synthetic, adaption]
