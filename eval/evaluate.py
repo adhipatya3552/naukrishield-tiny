@@ -75,6 +75,28 @@ def rules_predict(text: str) -> dict:
             "explanation": "rule-based check", "next_steps": ["verify on the official website"]}
 
 
+def text_only_adapter(adapter: str) -> str:
+    """AutoScientist trains Qwen3.5 as Qwen3_5ForConditionalGeneration, so its LoRA keys read
+    model.language_model.layers.*. The text-only CausalLM names the same layers model.layers.*,
+    and PEFT silently skips keys it can't match. Write a renamed copy the text model accepts."""
+    import os
+    import shutil
+    import tempfile
+    from safetensors.torch import load_file, save_file
+    src = os.path.join(adapter, "adapter_model.safetensors")
+    weights = load_file(src)
+    if not any(".language_model." in k for k in weights):
+        return adapter
+    out = os.path.join(tempfile.gettempdir(), "naukrishield_adapter_textonly")
+    os.makedirs(out, exist_ok=True)
+    for f in os.listdir(adapter):
+        if f != "adapter_model.safetensors" and os.path.isfile(os.path.join(adapter, f)):
+            shutil.copy(os.path.join(adapter, f), out)
+    save_file({k.replace(".language_model.", "."): v for k, v in weights.items()},
+              os.path.join(out, "adapter_model.safetensors"))
+    return out
+
+
 class HF:
     def __init__(self, model: str, adapter: str | None, max_new_tokens: int):
         import torch
@@ -85,26 +107,17 @@ class HF:
         else:
             dtype = torch.bfloat16  # float16 matmuls are extremely slow on CPU
             torch.set_num_threads(max(1, (__import__("os").cpu_count() or 4) - 2))
-        # The AutoScientist adapter was trained on Qwen3_5ForConditionalGeneration (weights under
-        # model.language_model.*). The text-only CausalLM class names them model.layers.*, so PEFT
-        # would silently attach nothing. Load the class the adapter was trained on.
-        cls = AutoModelForCausalLM
-        if adapter:
-            import json
-            import os
-            cfg = os.path.join(adapter, "config.json")
-            arch = json.load(open(cfg))["architectures"][0] if os.path.exists(cfg) else ""
-            if arch.endswith("ForConditionalGeneration"):
-                from transformers import AutoModelForImageTextToText
-                cls = AutoModelForImageTextToText
-        self.model = cls.from_pretrained(model, dtype=dtype, device_map="auto")
+        self.model = AutoModelForCausalLM.from_pretrained(model, dtype=dtype, device_map="auto")
         if adapter:
             from peft import PeftModel
+            adapter = text_only_adapter(adapter)
             self.model = PeftModel.from_pretrained(self.model, adapter)
-            n = sum(1 for name, _ in self.model.named_parameters() if "lora_B" in name)
-            if n == 0:
-                raise RuntimeError("adapter attached no LoRA weights: model class does not match the adapter")
-            print(f"adapter loaded: {n} LoRA tensors on {cls.__name__}")
+            # PEFT creates zero-initialised lora_B slots even when no weights load, so only a
+            # non-zero lora_B proves the trained adapter is really attached.
+            live = sum(1 for name, p in self.model.named_parameters() if "lora_B" in name and p.abs().sum() > 0)
+            if live == 0:
+                raise RuntimeError("adapter weights did not load: every lora_B is zero")
+            print(f"adapter loaded: {live} trained lora_B tensors")
         self.model.eval()
         self.max_new_tokens = max_new_tokens
 
