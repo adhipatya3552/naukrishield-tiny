@@ -85,10 +85,26 @@ class HF:
         else:
             dtype = torch.bfloat16  # float16 matmuls are extremely slow on CPU
             torch.set_num_threads(max(1, (__import__("os").cpu_count() or 4) - 2))
-        self.model = AutoModelForCausalLM.from_pretrained(model, torch_dtype=dtype, device_map="auto")
+        # The AutoScientist adapter was trained on Qwen3_5ForConditionalGeneration (weights under
+        # model.language_model.*). The text-only CausalLM class names them model.layers.*, so PEFT
+        # would silently attach nothing. Load the class the adapter was trained on.
+        cls = AutoModelForCausalLM
+        if adapter:
+            import json
+            import os
+            cfg = os.path.join(adapter, "config.json")
+            arch = json.load(open(cfg))["architectures"][0] if os.path.exists(cfg) else ""
+            if arch.endswith("ForConditionalGeneration"):
+                from transformers import AutoModelForImageTextToText
+                cls = AutoModelForImageTextToText
+        self.model = cls.from_pretrained(model, dtype=dtype, device_map="auto")
         if adapter:
             from peft import PeftModel
             self.model = PeftModel.from_pretrained(self.model, adapter)
+            n = sum(1 for name, _ in self.model.named_parameters() if "lora_B" in name)
+            if n == 0:
+                raise RuntimeError("adapter attached no LoRA weights: model class does not match the adapter")
+            print(f"adapter loaded: {n} LoRA tensors on {cls.__name__}")
         self.model.eval()
         self.max_new_tokens = max_new_tokens
 
