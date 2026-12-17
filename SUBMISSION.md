@@ -41,4 +41,6 @@ At 4B parameters it can run on a laptop or phone-class device, so the message ne
 - Kaggle model: https://www.kaggle.com/models/adhipatyasaxena/naukrishield-tiny
 - Kaggle dataset: https://www.kaggle.com/datasets/adhipatyasaxena/naukrishield-job-offers
 - GitHub: https://github.com/adhipatya3552/naukrishield-tiny
-- LinkedIn post: [ADD AFTER POSTING]
+- LinkedIn post: https://www.linkedin.com/feed/update/urn:li:share:7539282003247116288/
+
+Submitted on HackCulture 17 Dec 2026, 4:26 PM IST (submission ID 6b23bfc1bf11ade0590b7e21).
